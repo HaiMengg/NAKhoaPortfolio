@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Anh Khoa</title>
+<meta name="claude:search" content="An interactive CV styled as a painterly RPG pause menu. Tabs for about, skills, expeditions (work experience and personal projects) and contact sit across the top; each screen lists entries on bristly ink brush strokes with the details on a large brushed ink slab, over a hand-painted night backdrop of navy sky, pale clouds, lamplit skyline and a crimson flower field that paints itself stroke by stroke on a primed canvas when the page opens; menu pieces paint on and wipe off with a dry-brush edge. Keyboard and mouse driven; also a game-UI resume or portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: hushed, painterly, melancholy; a game's pause menu you browse rather than a page you scroll
+   IDEA the pause menu of a painted RPG: tabs across the top, an item list on ink strokes, a description slab, key prompts along the bottom
+   PICTURE a hand-painted backdrop of teal fog over a crimson flower field, painted once; every control is a bristle-brush mark
+   COLOUR midnight navy, cloud white, black ink, cream text, warm gold highlight, crimson and blue for stats
+   TYPE IM Fell English for titles, tabs and entries, Crimson Pro for reading
+   LAYOUT laptop: header row (name, tabs, place), list left a third, slab right, hints along the bottom; phone: scrolling tab row, list, then slab */
+:root{color-scheme:dark;--ink:#f4eddb;--dim:#d0d3db;--red:#b2243a;--gold:#d4b06a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#e9e2d0;color:var(--ink);font:18px/1.55 "Crimson Pro",Georgia,serif;overflow:hidden}
+a{color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:1px dashed var(--ink);outline-offset:6px}
+#bg,#rocks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#motes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.app{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:18px max(4vw,16px) 14px;}
+.boot .app{visibility:hidden}
+body:not(.boot) .app>.head{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) both}
+body:not(.boot) .app>.hr{animation:pmIn 1.1s cubic-bezier(.3,.6,.3,1) .2s both}
+body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
+.head{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(16px,2vw,32px);padding:10px clamp(16px,2vw,30px) 12px}
+.head::before,.foot::before,.ttl::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sw) center/100% 100% no-repeat}
+.ttl{position:relative;isolation:isolate;display:inline-block;padding:14px 64px 16px 22px;margin:0 0 12px -10px}
+.ttl::before{background-image:var(--st2)}
+.me b{display:block;font:clamp(21px,1.8vw,26px)/1.1 "IM Fell English SC",Georgia,serif;font-weight:400}
+.me span{font:italic 16px "IM Fell English",Georgia,serif;color:var(--dim)}
+.where{text-align:right;font:italic 16px "IM Fell English",Georgia,serif;color:var(--dim)}
+.tabs{position:relative;display:flex;align-items:center;gap:0;isolation:isolate}
+.tab{position:relative;z-index:1;font:clamp(21px,1.8vw,26px) "IM Fell English",Georgia,serif;color:var(--dim);padding:12px clamp(14px,1.5vw,24px) 14px;min-height:52px;transition:color .3s;text-shadow:0 1px 8px #000}
+.tab:hover{color:var(--ink)}
+.tab.on{color:#0c0e0f;text-shadow:none}
+.tab+.tab::before{content:"";position:absolute;left:-1px;top:50%;width:2px;height:20px;background:var(--ink);opacity:.3;transform:translateY(-50%) rotate(14deg)}
+.tab.on::before,.tab.on+.tab::before{opacity:0}
+.hl{position:absolute;z-index:0;top:2px;bottom:0;left:0;width:0;background:var(--hl) center/100% 100% no-repeat;transform:rotate(-1.4deg);pointer-events:none;animation:pmIn .5s cubic-bezier(.3,.6,.3,1) both}
+.hl.off{animation:pmOut .22s cubic-bezier(.6,0,.8,.5) both}
+.hl::after{content:"";position:absolute;left:6%;right:12%;bottom:0;height:10px;background:var(--rd0) center/100% 100% no-repeat;opacity:.95}
+.tabs>.key{width:56px;height:38px;margin:0 10px;font-size:16px}
+.key{flex:none;width:40px;height:40px;display:inline-grid;place-items:center;background:var(--ring) center/100% 100% no-repeat;font:17px "IM Fell English",Georgia,serif;font-style:normal;color:var(--ink);text-shadow:none}
+.tabs>.key{cursor:pointer}
+.hr{height:16px;margin:6px 0 0;background:var(--rule) center/100% 100% no-repeat;opacity:.55}
+.screen{display:grid;grid-template-columns:minmax(300px,34%) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:0;padding:12px 0}
+.list{align-self:center;max-height:100%;overflow:auto;scrollbar-width:none;padding:8px 24px 8px 4px}
+.list h1{margin:0;font:clamp(40px,4.4vw,60px)/1 "IM Fell English",Georgia,serif;font-weight:400;text-shadow:0 2px 16px #000}
+.ttl{animation:pmIn .7s cubic-bezier(.3,.6,.3,1) both}
+.list .sub{font:italic 18px "IM Fell English",Georgia,serif;color:#c3c8d4;margin:2px 0 0}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.pm{-webkit-mask:var(--pm) 100% 50%/300% 150% no-repeat;mask:var(--pm) 100% 50%/300% 150% no-repeat}
+@keyframes pmIn{from{-webkit-mask-position:100% 50%;mask-position:100% 50%}to{-webkit-mask-position:0% 50%;mask-position:0% 50%}}
+@keyframes pmOut{from{-webkit-mask-position:0% 50%;mask-position:0% 50%}to{-webkit-mask-position:100% 50%;mask-position:100% 50%}}
+.ttl,.in,.slab,.pin,.bar,.tile,.hl,.toast,.app>.head,.app>.hr,.app>.foot{-webkit-mask:var(--pm) 100% 50%/300% 150% no-repeat;mask:var(--pm) 100% 50%/300% 150% no-repeat}
+.it{position:relative;display:block;width:100%;margin:2px 0;transform:rotate(var(--a));transition:transform .3s cubic-bezier(.3,1.3,.5,1),opacity .2s;opacity:.94;color:var(--ink);text-decoration:none}
+.it.on{opacity:1;transform:rotate(var(--a)) translateX(12px)}
+.in{position:relative;display:flex;align-items:center;gap:14px;padding:14px 46px 16px 22px;isolation:isolate;animation:pmIn .6s cubic-bezier(.3,.6,.3,1) both;animation-delay:calc(var(--i)*70ms + 120ms)}
+.in::after{content:"";position:absolute;inset:-4px 0;z-index:-1;background:var(--st) center/100% 100% no-repeat}
+.in::before{content:"";position:absolute;inset:16% -4% -18% 4%;z-index:-2;background:var(--rd) center/100% 100% no-repeat;opacity:0;transform:translateX(-14px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.it.on .in::before{opacity:1;transform:none}
+.it .t{flex:1;font:clamp(22px,1.9vw,27px)/1.15 "IM Fell English",Georgia,serif;text-shadow:0 1px 6px #000}
+.it .m{font:italic 15px "IM Fell English",Georgia,serif;color:var(--dim);white-space:nowrap}
+.it.on .key{background:var(--blot) center/78% 78% no-repeat,var(--ring) center/100% 100% no-repeat;color:#fff}
+.out .in,.out .ttl{animation:pmOut .3s cubic-bezier(.6,0,.8,.5) both;animation-delay:calc(var(--i,0)*30ms)}
+.out .slab{animation:pmOut .35s cubic-bezier(.6,0,.8,.5) both}
+.slab{position:relative;align-self:center;max-height:100%;display:flex;flex-direction:column;background:var(--slab) center/100% 100% no-repeat;filter:drop-shadow(0 20px 40px #0008);transform:rotate(-.8deg);animation:pmIn .8s cubic-bezier(.3,.6,.3,1) .15s both}
+.pin{overflow:auto;padding:clamp(28px,3.6vw,48px) 10% clamp(26px,3.4vw,44px) 8%;scrollbar-width:thin;animation:pmIn .6s cubic-bezier(.3,.6,.3,1) both}
+.pin h2{margin:0;font:clamp(30px,3vw,42px)/1.08 "IM Fell English",Georgia,serif;font-weight:400;text-wrap:balance}
+.prule{height:16px;width:72%;margin:8px 0 14px -6px;background:var(--rule) left/100% 100% no-repeat;opacity:.8}
+.meta{font:italic 19px "IM Fell English",Georgia,serif;color:var(--dim);margin:0 0 10px}
+.pin p{margin:0 0 12px;max-width:64ch}
+.quote{font:italic clamp(22px,2vw,26px)/1.32 "IM Fell English",Georgia,serif}
+.muted,.made{color:var(--dim);font-style:italic}
+.made{margin:4px 0 16px}
+.stat{margin-bottom:14px}
+.stat .k{display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:17px}
+.stat .k b{font:20px "IM Fell English",Georgia,serif;font-weight:400;color:var(--ink);white-space:nowrap}
+.bar{height:15px;width:var(--w);margin-top:2px;background:var(--barc) left/100% 100% no-repeat;animation:pmIn 1.1s cubic-bezier(.3,.6,.3,1) .3s both}
+.bar.red{background-image:var(--barr)}
+.bar.blue{background-image:var(--barb)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px 14px;margin-top:4px}
+.tile{position:relative;padding:12px 24px 14px 18px;isolation:isolate;animation:pmIn .55s cubic-bezier(.3,.6,.3,1) both;animation-delay:calc(var(--i)*60ms + 250ms)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--st) center/100% 100% no-repeat}
+.tile b{display:block;font:22px/1.15 "IM Fell English",Georgia,serif;font-weight:400}
+.tile span{display:block;font:italic 14.5px/1.3 "Crimson Pro",Georgia,serif;color:var(--dim);margin-top:2px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.big{font:clamp(24px,2.4vw,32px) "IM Fell English",Georgia,serif;overflow-wrap:anywhere;margin:4px 0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 40px 4px 26px;color:var(--ink);text-decoration:none;font:21px "IM Fell English",Georgia,serif;background:var(--btn) center/100% 100% no-repeat;transition:transform .2s,color .2s}
+.btn:hover{transform:translateX(4px);color:#fff;background-image:var(--btnr)}
+.btn .key{width:32px;height:32px;font-size:13px}
+.foot{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:8px clamp(16px,2vw,30px) 10px;margin-top:4px}
+.hints{display:flex;flex-wrap:wrap;gap:6px 26px}
+.hints span{display:flex;align-items:center;gap:10px;font:19px "IM Fell English",Georgia,serif;color:var(--dim)}
+.hints .key{width:34px;height:34px;font-size:13px}
+.note{font:italic 15px "Crimson Pro",Georgia,serif;color:var(--dim)}
+.toast{position:fixed;z-index:6;left:50%;bottom:24px;transform:translate(-50%,0);opacity:0;animation:pmOut .3s both;padding:14px 46px 16px;background:var(--btn) center/100% 100% no-repeat;font:19px "IM Fell English",Georgia,serif;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;animation:pmIn .5s cubic-bezier(.3,.6,.3,1) both}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 40% 60% at 20% 55%,rgba(6,4,3,.55),transparent 75%),radial-gradient(ellipse at 60% 55%,transparent 25%,rgba(6,4,3,.92) 100%),linear-gradient(90deg,rgba(8,5,4,.75),rgba(8,5,4,.4) 40%,rgba(8,5,4,.12) 62%),linear-gradient(180deg,rgba(8,5,4,.7),transparent 20%,transparent 82%,rgba(8,5,4,.7)),rgba(10,6,4,.2);opacity:0;transition:opacity 1.4s}
+.painted #vig{opacity:1}
+
+/* type with character: small caps, gold initials, gold keywords, bright numerals */
+.me b{letter-spacing:.04em;white-space:nowrap}
+.me span{font-size:15px;line-height:1.3;display:block}
+.where{line-height:1.3;max-width:15em}
+.head>.tabs{justify-self:center}
+
+.tab{padding-left:clamp(10px,1.2vw,24px);padding-right:clamp(10px,1.2vw,24px)}
+.me b::first-letter,.list h1::first-letter,.pin h2::first-letter{font-family:"IM Fell English",Georgia,serif;font-style:italic;color:var(--gold);font-size:1.28em;line-height:.8}
+.tab{font-family:"IM Fell English SC",Georgia,serif;letter-spacing:.05em}
+.list h1{font-family:"IM Fell English SC",Georgia,serif;letter-spacing:.045em}
+.pin h2{font-family:"IM Fell English SC",Georgia,serif;letter-spacing:.035em}
+.it .t{font-family:"IM Fell English SC",Georgia,serif;letter-spacing:.035em}
+.it.on .t{color:#fff}
+.it.on .t::first-letter{color:var(--gold);font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:1.15em}
+.it .key,.hints .key,.tabs>.key{font-style:italic}
+.kw{color:var(--gold);font-weight:500}
+.num{font:1.12em "IM Fell English",Georgia,serif;color:#fff}
+.meta{letter-spacing:.03em}
+.pin p.lead::first-letter{float:left;font:3.4em/.78 "IM Fell English",Georgia,serif;color:var(--gold);margin:.08em .1em 0 0}
+.quote::before{content:"\201C";float:left;font:3em/.7 "IM Fell English",Georgia,serif;color:var(--gold);margin:.12em .12em 0 -.05em}
+.made b{color:var(--gold);font-weight:400;font-style:normal}
+.stat .k{font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.05em}
+.stat .k b{font-size:23px;color:#fff}
+.tile b{font-family:"IM Fell English SC",Georgia,serif;letter-spacing:.03em}
+.tile b::first-letter{color:var(--gold)}
+.big{color:#fff}
+.hints span{font-family:"IM Fell English SC",Georgia,serif;letter-spacing:.05em;color:#cfd3dc}
+.ts,.list .sub{letter-spacing:.02em}
+
+.pts{margin:4px 0 12px;padding:0;list-style:none}
+.pts li{position:relative;padding-left:26px;margin:0 0 8px}
+.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:14px;height:6px;background:var(--rd0) center/100% 100% no-repeat}
+.acts{display:flex;flex-wrap:wrap;gap:8px 14px}
+.tab{white-space:nowrap;font-size:clamp(17px,1.5vw,26px)}
+.pin p.lead{display:flow-root}
+.sec{display:flex;align-items:center;gap:12px;margin:14px 0 4px 6px;font:15px "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--gold)}
+.sec::after{content:"";flex:1;height:8px;max-width:180px;background:var(--rule) center/100% 100% no-repeat;opacity:.6}
+.list [role=listbox]>.sec:first-child{margin-top:4px}
+@media(min-width:901px) and (max-height:840px){
+.in{padding:8px 40px 10px 20px}
+.it .t{font-size:clamp(19px,1.6vw,23px)}
+.list h1{font-size:clamp(34px,3.6vw,48px)}
+.ttl{padding:10px 56px 12px 20px;margin-bottom:6px}
+.sec{margin:8px 0 2px 6px}
+.it .key{width:34px;height:34px;font-size:15px}
+}
+.clist{display:grid;gap:4px;margin-top:6px}
+.crow{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;align-items:center;gap:6px 20px;padding:12px 0 14px;position:relative;animation:pmIn .6s cubic-bezier(.3,.6,.3,1) both;animation-delay:calc(var(--i)*80ms + 200ms)}
+.crow+.crow::before{content:"";position:absolute;left:0;right:20%;top:0;height:8px;background:var(--rule) center/100% 100% no-repeat;opacity:.35}
+.cl{font:17px "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--gold)}
+.cv{font:clamp(18px,1.6vw,26px) "IM Fell English",Georgia,serif;color:#fff;white-space:nowrap}
+.ca{display:flex;gap:10px}
+.ca{justify-content:flex-end;min-width:12.5em}
+.ca .btn{min-height:44px;padding:0 22px 3px;font-size:18px;background:var(--rd0) 50% 88%/100% 34% no-repeat}
+.ca .btn:hover{background:var(--btnr) center/100% 100% no-repeat;color:#fff}
+@media(max-width:1100px){.crow{grid-template-columns:minmax(0,1fr)}.ca{margin-top:2px;justify-content:flex-start;min-width:0}.cv{white-space:normal;overflow-wrap:anywhere}}
+.pg .hints .nav{display:none}
+.games{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,1fr);gap:clamp(12px,1.3vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;margin-top:10px;scrollbar-width:thin}
+.game{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 4px 4px 0;animation:pmIn .6s cubic-bezier(.3,.6,.3,1) both;animation-delay:calc(var(--i)*90ms + 200ms)}
+.game::before{content:"";position:absolute;left:0;right:8%;top:0;height:10px;background:var(--rd0) center/100% 100% no-repeat;opacity:.8}
+.game h3{margin:0;font:clamp(20px,1.7vw,25px)/1.15 "IM Fell English SC",Georgia,serif;font-weight:400;letter-spacing:.03em;color:#fff}
+.gtag{font:italic 15px "IM Fell English",Georgia,serif;color:var(--dim)}
+.game p{margin:0;font-size:16.5px;line-height:1.45;flex:1}
+.game .ca{justify-content:flex-start;min-width:0;flex-wrap:wrap;margin-top:6px}
+.game .ca{gap:4px 8px}
+.game .ca .btn{padding:0 12px 3px;min-height:38px;font-size:16.5px}
+.game p{font-size:clamp(15px,1.1vw,16.5px)}
+@media(max-width:900px){.games{grid-auto-columns:78%}}
+button.game{font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer;border-radius:2px;transition:transform .2s}
+button.game::after{content:"";position:absolute;inset:-6px -10px -8px -14px;z-index:-1;background:var(--st0) center/100% 100% no-repeat;opacity:0;transition:opacity .25s}
+button.game:hover,button.game:focus-visible{transform:translateY(-3px)}
+button.game:hover::after,button.game:focus-visible::after{opacity:.9}
+.game{isolation:isolate}
+.gopen{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:var(--gold)}
+.gopen i{font-style:normal;transition:transform .2s}
+button.game:hover .gopen i{transform:translateX(4px)}
+.back{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:4px 0;background:none;border:0;cursor:pointer;font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:var(--gold)}
+.back i{font-style:normal;font-size:20px;transition:transform .2s}
+.back:hover i{transform:translateX(-4px)}
+.back:focus,.gbtn:focus{outline:none}
+.gbtn:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.back:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.glab{margin:16px 0 6px;font:15px "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--gold)}
+.gbtns{display:flex;flex-wrap:wrap;gap:10px 16px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px 4px 22px;border:0;cursor:pointer;color:#fff;font:20px "IM Fell English SC",Georgia,serif;letter-spacing:.04em;background:var(--rd0) 50% 86%/100% 30% no-repeat;transition:transform .2s}
+.gbtn i{font-style:normal;color:var(--gold);transition:transform .2s}
+.gbtn:hover{transform:translateY(-2px);background:var(--btnr) center/100% 100% no-repeat}
+.gbtn:hover i{transform:translateX(4px);color:#fff}
+.plabel{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:14px "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--dim)}
+.plabel b{font-weight:400;color:#0c0e0f;background:var(--hl) center/100% 100% no-repeat;padding:2px 14px 4px;text-shadow:none;letter-spacing:.1em}
+.nameplate span{display:block;font:italic 17px "IM Fell English",Georgia,serif;color:var(--gold);margin-bottom:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px;margin:14px 0 16px;padding:12px 0;position:relative}
+.facts::before,.facts::after{content:"";position:absolute;left:0;right:12%;height:8px;background:var(--rule) center/100% 100% no-repeat;opacity:.3}
+.facts::before{top:-2px}.facts::after{bottom:-2px}
+.facts span{display:block;font:13px "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--gold)}
+.facts b{font:18px/1.25 "IM Fell English",Georgia,serif;font-weight:400;color:#fff}
+.pacts{display:flex;flex-wrap:wrap;gap:10px 14px}
+.btn.more{border:0;cursor:pointer;color:#0c0e0f;text-shadow:none;background:var(--hl) center/100% 100% no-repeat}
+.btn.more:hover{color:#fff;background-image:var(--btnr)}
+.pnav{display:flex;align-items:center;gap:14px;margin-top:20px}
+.parr{width:42px;height:42px;display:grid;place-items:center;border:0;cursor:pointer;background:var(--ring) center/100% 100% no-repeat;color:var(--ink);font:24px/1 "IM Fell English",Georgia,serif;padding:0 0 4px;transition:transform .2s}
+.parr:hover:not(:disabled){transform:scale(1.08);color:var(--gold)}
+.parr:disabled{opacity:.3;cursor:default}
+.pcount{font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:var(--dim)}
+.pdots{display:flex;gap:7px}
+.pdots i{width:9px;height:9px;border-radius:50%;background:rgba(239,231,210,.25)}
+.pdots i.on{background:var(--gold);box-shadow:0 0 8px rgba(212,176,106,.8)}
+.dossier{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:4vh 4vw;background:rgba(6,4,3,.74);opacity:0;transition:opacity .22s}
+.dossier.show{opacity:1}.dossier.out{opacity:0}
+.dossier[hidden]{display:none}
+.dwin{position:relative;width:min(940px,100%);max-height:92vh;overflow:auto;padding:clamp(28px,4vw,52px) clamp(26px,5vw,64px) clamp(26px,3.5vw,44px);background:var(--slab) center/100% 100% no-repeat;filter:drop-shadow(0 24px 50px #000a);scrollbar-width:thin;text-shadow:0 1px 1px #000,0 0 6px rgba(0,0,0,.85);-webkit-mask:var(--pm) 100% 50%/300% 150% no-repeat;mask:var(--pm) 100% 50%/300% 150% no-repeat}
+.dossier.show .dwin{animation:pmIn .55s cubic-bezier(.3,.6,.3,1) both}
+.dossier.out .dwin{animation:pmOut .26s cubic-bezier(.6,0,.8,.5) both}
+.dwin header span{font:14px "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--gold)}
+.dwin h2{margin:0;font:clamp(30px,3vw,42px)/1.08 "IM Fell English SC",Georgia,serif;letter-spacing:.035em;font-weight:400}
+.dwin h2::first-letter{font-family:"IM Fell English",Georgia,serif;font-style:italic;color:var(--gold);font-size:1.28em}
+.dclose{position:absolute;top:18px;right:22px;width:44px;height:44px;display:grid;place-items:center;border:0;cursor:pointer;background:var(--ring) center/100% 100% no-repeat;color:var(--ink);font:28px/1 Georgia,serif;padding:0 0 3px}
+.dclose:focus,.parr:focus,.btn.more:focus{outline:none}
+.dclose:focus-visible,.parr:focus-visible,.btn.more:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.pshort{font-size:clamp(18px,1.4vw,20px);margin:4px 0 0}
+.dclose:hover{color:var(--gold)}
+.dsec h4{margin:16px 0 6px;font:15px "IM Fell English SC",Georgia,serif;font-weight:400;letter-spacing:.14em;color:var(--gold)}
+.dsec p{margin:0}
+.dcols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px 34px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 10px}
+.chips span{padding:4px 14px 7px;font:17px "IM Fell English",Georgia,serif;color:#fff;background:var(--rd0) 50% 90%/100% 34% no-repeat}
+.dwin footer{margin-top:18px}
+@media(max-width:700px){.dcols{grid-template-columns:minmax(0,1fr)}}
+.pshot,.dshot{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;-webkit-mask:var(--slab) center/100% 100% no-repeat;mask:var(--slab) center/100% 100% no-repeat}
+.pshot{aspect-ratio:2.4/1;max-height:min(26vh,230px);margin:0 0 14px}
+.pshot img,.dshot img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform .5s,filter .3s}
+.pshot:hover img,.dshot:hover img{transform:scale(1.04);filter:saturate(1) contrast(1.05)}
+.pshot span,.dshot span{position:absolute;right:8%;bottom:12%;padding:2px 14px 5px;font:14px "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:#0c0e0f;text-shadow:none;background:var(--hl) center/100% 100% no-repeat}
+.dtop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 28px;align-items:center}
+.dtop.noimg{grid-template-columns:minmax(0,1fr)}
+.dshot{aspect-ratio:16/9}
+.dtop .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dtop.noimg .facts{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.gallery{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:rgba(4,3,2,.9);opacity:0;transition:opacity .2s}
+.gallery.show{opacity:1}.gallery[hidden]{display:none}
+.gwin{display:grid;place-items:center}
+.gwin img{max-width:min(1200px,calc(100vw - 180px));max-height:calc(100vh - 140px);display:block;box-shadow:0 20px 60px #000}
+.gwin .dclose{position:fixed;top:18px;right:22px}
+.gnav{position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;display:grid;place-items:center;border:0;cursor:pointer;background:var(--ring) center/100% 100% no-repeat;color:var(--ink);font:32px/1 Georgia,serif;padding:0 0 4px}
+.gnav.prev{left:22px}.gnav.next{right:22px}
+.gnav:hover{color:var(--gold)}
+.gcount{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--dim)}
+.gnav:focus,.pshot:focus,.dshot:focus{outline:none}
+.gnav:focus-visible,.pshot:focus-visible,.dshot:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+@media(max-width:1100px){.dtop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.gwin img{max-width:100vw}.gnav{top:auto;bottom:10px;transform:none}}
+@media(min-width:901px) and (max-height:840px){.pshot{aspect-ratio:3.2/1;max-height:18vh;margin-bottom:8px}.facts{margin:8px 0 10px;padding:8px 0}.pnav{margin-top:10px}.parr{width:36px;height:36px;font-size:20px}.pin .nameplate span{font-size:15px}}
+/* legibility: tight dark halo on all UI text */
+.app{text-shadow:0 1px 1px #000,0 0 6px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.5)}
+.tab.on,.tab.on *{text-shadow:none}
+.kw{text-shadow:0 1px 1px #000,0 0 8px rgba(0,0,0,.9)}
+.pin p,.pin li{color:#f1ebdc}
+
+@media(max-width:900px){
+body{overflow:auto;height:auto}
+html{height:auto}
+.app{height:auto;min-height:100%;display:block;padding:16px 16px 28px}
+.head{grid-template-columns:minmax(0,1fr);gap:8px}
+.where{display:none}
+.tabs{overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs>.key{display:none}
+.tab{flex:none}
+.screen{grid-template-columns:minmax(0,1fr);gap:14px}
+.list{max-height:none;overflow:visible;padding-right:12px}
+.slab{max-height:none;scroll-margin-top:12px}
+.foot{margin-top:18px}
+.hints{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#motes{display:none}}
+</style>
+</head>
+<body class="boot">
+<canvas id="bg"></canvas>
+<canvas id="rocks"></canvas>
+<div id="vig"></div>
+
+<div class="app">
+<header class="head">
+<div class="me"><b>Nguyễn Anh Khoa</b><span>Software engineer and game developer</span></div>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+
+</header>
+<div class="hr"></div>
+<main class="screen" id="screen"></main>
+</div>
+
+<canvas id="motes"></canvas>
+<div class="toast" id="toast">Copied</div>
+<div class="dossier" id="dossier" hidden></div>
+<div class="gallery" id="gallery" hidden></div>
+
+<script>
+{
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const root=document.documentElement,body=document.body;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- painting kit: everything visual is brushed, bristle by bristle ---------- */
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a.toFixed(3)})`;
+const jit=(c,j)=>c.map(v=>Math.max(0,Math.min(255,v+(rnd()-.5)*j)));
+const grain=(c,amt)=>{const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=3;i<p.length;i+=4)if(p[i])p[i]*=1-amt+Math.random()*amt;x.putImageData(d,0,0);return c};
+/* a single brush stroke: N bristles dragged left to right, round entry, dry and frayed at the end */
+const inkStroke=(w,h,o)=>{
+  const c=mk(w,h),x=c.getContext('2d'),N=o.n,ph=[rnd()*6,rnd()*6,rnd()*6],spread=o.spread||.82;
+  x.lineCap='round';
+  const cy=t=>(Math.sin(t*2.2+ph[0])*.55+Math.sin(t*5.3+ph[1])*.25)*o.curve*h;
+  const hw=t=>{const a=Math.min(1,t/o.taper),inn=Math.sqrt(a*(2-a)),out=t>.72?1-(t-.72)/.28*.3:1;return inn*out*(1+.05*Math.sin(t*9+ph[2]))};
+  for(let b=0;b<N;b++){
+    const v=(b+rnd())/N-.5,edge=Math.abs(v)*2,t0=edge*edge*o.taper*.9+rnd()*.012,t1=Math.min(.995,o.end+rnd()*(1-o.end)-edge*edge*.1);
+    const lw=h*spread/N*(1+rnd()*1.3),col=jit(o.col,10),a=o.a[0]+rnd()*(o.a[1]-o.a[0]);
+    x.strokeStyle=rgba(col,a);x.lineWidth=lw;x.beginPath();let pen=false;const steps=70;
+    for(let k=0;k<=steps;k++){
+      const t=t0+(t1-t0)*k/steps,px=w*(.012+.976*t),py=h/2+cy(t)+v*h*spread*hw(t)+(rnd()-.5)*.8;
+      const gap=rnd()<o.dry*Math.pow(t,3)*(.35+edge)+(edge>.92?.12:0);
+      if(gap){pen=false;continue}
+      if(!pen){x.moveTo(px,py);pen=true}else x.lineTo(px,py);
+    }
+    x.stroke();
+  }
+  return grain(c,.25);
+};
+/* a hand-drawn ink ring for key prompts */
+const ring=(S,col)=>{const c=mk(S,S),x=c.getContext('2d'),R=S*.4,p=rnd()*6;x.lineCap='round';
+  for(let pass=0;pass<2;pass++){let a0=rnd()*6;for(let a=0;a<6.6;a+=.06){const r1=R*(1+.035*Math.sin(a*3+p+pass)+(rnd()-.5)*.02),r2=R*(1+.035*Math.sin((a+.06)*3+p+pass));x.strokeStyle=rgba(jit(col,12),.55+.35*Math.abs(Math.sin(a+p)));x.lineWidth=S*(.025+.035*Math.abs(Math.sin(a*1.3+p+pass)));x.beginPath();x.moveTo(S/2+Math.cos(a0+a)*r1,S/2+Math.sin(a0+a)*r1);x.lineTo(S/2+Math.cos(a0+a+.06)*r2,S/2+Math.sin(a0+a+.06)*r2);x.stroke()}}
+  return grain(c,.3)};
+/* a round blot of paint */
+const blot=(S,col)=>{const c=mk(S,S),x=c.getContext('2d');x.lineCap='round';for(let i=0;i<70;i++){const a=rnd()*6.28,r=S*.32*Math.sqrt(rnd()),l=S*(.1+rnd()*.2),an=rnd()*3.14;x.strokeStyle=rgba(jit(col,24),.35+rnd()*.5);x.lineWidth=S*(.04+rnd()*.06);const cx=S/2+Math.cos(a)*r,cy=S/2+Math.sin(a)*r;x.beginPath();x.moveTo(cx-Math.cos(an)*l/2,cy-Math.sin(an)*l/2);x.lineTo(cx+Math.cos(an)*l/2,cy+Math.sin(an)*l/2);x.stroke()}return grain(c,.3)};
+const U=c=>{let d=c.toDataURL('image/webp',.9);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/png');return`url(${d})`},setV=(k,c)=>root.style.setProperty(k,U(c));
+const INK=[6,8,12],BONE=[239,231,210],RED=[178,36,58],GOLD=[212,176,106],BLUE=[79,127,216];
+for(let v=0;v<6;v++)setV('--st'+v,inkStroke(900,150,{col:INK,n:84,dry:.35,taper:.07,end:.86,curve:.07,a:[.86,1]}));
+for(let v=0;v<2;v++)setV('--rd'+v,inkStroke(900,150,{col:GOLD,n:40,dry:.9,taper:.05,end:.68,curve:.09,a:[.45,.85]}));
+setV('--ring',ring(96,BONE));setV('--ringr',ring(96,[232,140,110]));setV('--blot',blot(96,GOLD));
+setV('--rule',inkStroke(800,36,{col:BONE,n:14,dry:1.3,taper:.04,end:.72,curve:.15,a:[.35,.85]}));
+setV('--barc',inkStroke(700,40,{col:GOLD,n:16,dry:.6,taper:.03,end:.9,curve:.08,a:[.45,.9]}));
+setV('--barr',inkStroke(700,40,{col:RED,n:16,dry:.6,taper:.03,end:.9,curve:.08,a:[.5,.95]}));
+setV('--slab',inkStroke(1000,700,{col:INK,n:220,dry:.18,taper:.03,end:.96,curve:.025,a:[.9,1],spread:.92}));
+setV('--btn',inkStroke(520,110,{col:INK,n:36,dry:.5,taper:.08,end:.84,curve:.06,a:[.72,1]}));
+setV('--barb',inkStroke(700,40,{col:BLUE,n:16,dry:.6,taper:.03,end:.9,curve:.08,a:[.5,.95]}));
+setV('--btnr',inkStroke(520,110,{col:GOLD,n:36,dry:.5,taper:.08,end:.84,curve:.06,a:[.6,.95]}));
+setV('--hl',inkStroke(600,130,{col:BONE,n:48,dry:.45,taper:.08,end:.86,curve:.06,a:[.78,1]}));
+{const c=mk(1200,160),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,400,160);x.strokeStyle='#fff';x.lineCap='round';
+ for(let y=0;y<160;y+=1.6){const L=400*(.08+Math.pow(rnd(),.7)*.92);x.lineWidth=1.4+rnd()*1.6;x.globalAlpha=.6+rnd()*.4;x.beginPath();let px=398;x.moveTo(px,y);while(px<400+L){const st=8+rnd()*30;px+=st;if(rnd()<.12*(px-400)/L){x.stroke();x.beginPath();px+=6+rnd()*14;x.moveTo(px,y);continue}x.lineTo(px,y+(rnd()-.5)*.8)}x.stroke()}
+ root.style.setProperty('--pm',U(c))}
+setV('--sw',inkStroke(1400,240,{col:INK,n:110,dry:.4,taper:.05,end:.88,curve:.08,a:[.82,1]}));
+
+
+/* ---------- the painted backdrop, painted once (and again only if the window changes a lot) ---------- */
+const dab=(x,X,Y,len,wid,ang,col,a,n=4)=>{const ca=Math.cos(ang),sa=Math.sin(ang),bend=(rnd()-.5)*len*.25;x.strokeStyle=rgba(col,a);x.lineWidth=Math.max(1,wid/n*1.5);x.beginPath();
+  for(let i=0;i<n;i++){const o=(i/(n-1||1)-.5)*wid+(rnd()-.5)*wid*.2,l=len*(.7+rnd()*.3),sx=X-ca*l/2-sa*o,sy=Y-sa*l/2+ca*o;x.moveTo(sx,sy);x.quadraticCurveTo(X-sa*(o+bend),Y+ca*(o+bend),X+ca*l/2-sa*o,Y+sa*l/2+ca*o)}x.stroke()};
+const R=(a,b)=>a+rnd()*(b-a),G=()=>(rnd()+rnd()+rnd())/3;
+const ramp=(stops,t)=>{for(let i=1;i<stops.length;i++)if(t<=stops[i][0]){const[a,ca]=stops[i-1],[b,cb]=stops[i],f=(t-a)/(b-a);return ca.map((v,j)=>v+(cb[j]-v)*f)}return stops[stops.length-1][1]};
+const SKY=[[0,[14,7,8]],[.22,[38,12,12]],[.4,[62,24,16]],[.56,[96,62,26]],[.66,[128,92,40]],[.69,[40,32,22]],[.8,[20,16,12]],[1,[7,6,5]]];
+const bg=document.getElementById('bg');let bgW=0,painting=null;
+/* the backdrop is a list of brush marks. Big ones are dragged across the canvas over several frames; small ones land in quick batches */
+const drag=(X,Y,L,Wd,A,col,a,n,dur,conc,bd=.12)=>{const ca=Math.cos(A),sa=Math.sin(A),bend=(rnd()-.5)*L*bd,br=[];
+  for(let i=0;i<n;i++)br.push({o:(i/(n-1)-.5)*Wd+(rnd()-.5)*Wd*.15,lw:Math.max(1,Wd/n*(1.2+rnd()*.9)),c:rgba(jit(col,14),a*(.6+rnd()*.4)),end:.82+rnd()*.18});
+  const pt=(b,t)=>{const o=b.o+bend*Math.sin(Math.PI*t);return[X-ca*L/2+ca*L*t-sa*o,Y-sa*L/2+sa*L*t+ca*o]};
+  return{dur,conc,draw:(x,t0,t1)=>{for(const b of br){const e=Math.min(t1,b.end);if(e<=t0)continue;x.strokeStyle=b.c;x.lineWidth=b.lw*(.55+.45*Math.sin(Math.PI*Math.min(1,(t0+e)/2+.15)));x.beginPath();let[p,q]=pt(b,t0);x.moveTo(p,q);for(let k=1;k<=3;k++){[p,q]=pt(b,t0+(e-t0)*k/3);x.lineTo(p,q)}x.stroke()}}}};
+const pop=(f,conc)=>({dur:1,conc,draw:x=>f(x)});
+/* a sword painted from the ground up. It is drawn and blurred once into its own small image,
+   then revealed from the ground upward a slice per frame, so the intro never re-blurs anything */
+const sword=(X,base,len,A,bw,b,dur,blur=0)=>{const dx=Math.cos(A),dy=Math.sin(A),nx=-dy,ny=dx,bl=len*R(.66,.74),gw=bw*R(2.8,4.4),pr=bw*R(1,1.35),ge=len-pr*1.8,wv=Array.from({length:9},()=>(rnd()-.5)*bw*.18);
+  const pad=Math.ceil(blur*2.5+bw*3),Wh=Math.ceil(Math.max(gw+bw,bw*5.5))+pad,SW=2*Wh,SH=Math.ceil(len)+2*pad;
+  const P=(l,o)=>[Wh+o,SH-pad-l],hw=l=>bw*(1-.1*l/bl)+wv[Math.min(8,Math.floor(l/len*9))];
+  const glow=(x,on)=>{x.shadowBlur=on?bw*4.2*b+2:0;x.shadowColor=`rgba(255,184,84,${.85*b})`};
+  const edge=(x,pts,lw,col,a)=>{x.strokeStyle=rgba(col,a);x.lineWidth=lw;x.beginPath();x.moveTo(...pts[0]);for(const q of pts.slice(1))x.lineTo(...q);x.stroke()};
+  const quad=(x,a,b2,wa,wb,col,al)=>{x.fillStyle=rgba(col,al);x.beginPath();x.moveTo(...P(a,-wa));x.lineTo(...P(b2,-wb));x.lineTo(...P(b2,wb));x.lineTo(...P(a,wa));x.closePath();x.fill()};
+  const ew=Math.max(1.3,bw*.3),UP=-Math.PI/2;
+  const paint=x=>{x.lineCap='round';x.lineJoin='round';const seg=(a,c,fn)=>{const n=Math.max(1,Math.ceil((c-a)/(bw*1.5)));for(let i=0;i<n;i++)fn(a+(c-a)*i/n,a+(c-a)*(i+1)/n)};
+    x.lineCap='butt';edge(x,[P(0,0),P(len,0)],bw*10,[214,140,54],.05*b);edge(x,[P(0,0),P(len,0)],bw*5,[240,178,76],.08*b);x.lineCap='round';
+    seg(0,bl,(a,c)=>{quad(x,a,c,hw(a),hw(c),jit([184,134,58],10),.95);edge(x,[P(a,0),P(c,0)],bw*.22,[92,58,24],.75);
+      if(rnd()<.45){const l=R(a,c),o=R(-.6,.6)*hw(l);dab(x,...P(l,o),bw*R(.8,1.6),bw*.3,UP+R(-1.2,1.2),[104,68,28],.55,2)}
+      glow(x,1);edge(x,[P(a,-hw(a)),P(c,-hw(c))],ew,[255,226,150],.95*b);edge(x,[P(a,hw(a)),P(c,hw(c))],ew,[255,226,150],.95*b);glow(x,0)});
+    {const cv=bw*R(.2,.8),pts=[-1,-.5,0,.5,1].map(f=>P(bl+Math.abs(f)*cv,f*gw));edge(x,pts,bw*.95,[176,124,52],.95);glow(x,1);edge(x,pts,ew,[255,226,150],.9*b);glow(x,0);for(const f of[-1,1]){const[q,r2]=P(bl+cv,f*gw);x.fillStyle=rgba([240,200,120],.95*b);x.beginPath();x.arc(q,r2,bw*.42,0,7);x.fill()}}
+    seg(bl,ge,(a,c)=>{quad(x,a,c,bw*.42,bw*.42,[120,82,34],.95);glow(x,1);edge(x,[P(a,-bw*.42),P(c,-bw*.42)],ew*.8,[244,204,124],.8*b);edge(x,[P(a,bw*.42),P(c,bw*.42)],ew*.8,[244,204,124],.8*b);glow(x,0);edge(x,[P(c,-bw*.42),P(c,bw*.42)],ew*.7,[236,190,104],.7*b)});
+    {const[q,r2]=P(len-pr,0);x.fillStyle=rgba([170,118,48],.95);x.beginPath();x.arc(q,r2,pr,0,7);x.fill();glow(x,1);x.strokeStyle=rgba([255,232,164],.95*b);x.lineWidth=ew*1.2;x.stroke();glow(x,0);x.fillStyle=rgba([255,236,180],.7*b);x.beginPath();x.arc(q-pr*.25,r2-pr*.3,pr*.35,0,7);x.fill()}};
+  let spr=null;const build=()=>{const a=mk(SW,SH);paint(a.getContext('2d'));if(!blur)return a;const c=mk(SW,SH),g=c.getContext('2d');g.filter=`blur(${blur}px)`;g.drawImage(a,0,0);return g.filter==='none'||!('filter'in g)?a:c};
+  return{dur,conc:30,draw:(x,t0,t1)=>{if(!spr)spr=build();
+    if(t0===0){x.save();x.filter='none';for(let j=0;j<3;j++)dab(x,X+R(-1,1)*bw*4,base+R(0,1.5)*bw,bw*R(4,9),bw*.6,R(-.08,.08),[232,176,80],R(.12,.3)*b,3);x.restore()}
+    const L0=t0<=0?-pad:t0*len,L1=t1>=1?len+pad:t1*len;
+    x.save();x.transform(nx,ny,-dx,-dy,X,base);x.beginPath();x.rect(-Wh,-L1,SW,L1-L0);x.clip();x.drawImage(spr,-Wh,-(SH-pad));x.restore()}}};
+/* a floating rock: an irregular dark mass, its upper rim catching gold */
+const rock=(x,X,Y,r)=>{const n=7+Math.floor(rnd()*4),pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2+R(-.2,.2),d=r*R(.65,1.1);pts.push([X+Math.cos(a)*d,Y+Math.sin(a)*d*.85])}
+  x.fillStyle=rgba(jit([20,14,12],5),.95);x.beginPath();x.moveTo(...pts[0]);for(const q of pts.slice(1))x.lineTo(...q);x.closePath();x.fill();
+  x.fillStyle=rgba([44,30,22],.6);x.beginPath();x.arc(X-r*.2,Y-r*.2,r*.45,0,7);x.fill();
+  x.save();x.lineCap='round';x.strokeStyle=rgba([222,164,72],R(.35,.7));x.lineWidth=Math.max(1,r*.14);x.beginPath();const s0=Math.floor(n*.55),s1=Math.floor(n*.95);x.moveTo(...pts[s0]);for(let i=s0+1;i<=s1;i++)x.lineTo(...pts[i%n]);x.stroke();x.restore()};
+window.paintRock=rock;
+const plan=(w,h)=>{
+  seed=4242;const k=Math.max(w,h),ops=[],HZ=.69;
+  /* 1 underpainting: broad strokes blocking in sky and ground */
+  for(let r=0;r<14;r++)for(let c=0;c<9;c++){const u=(c+rnd()*.8)/8-.06,v=(r+rnd()*.7)/13-.04;ops.push(drag(u*w,v*h,R(.22,.38)*k,R(.06,.1)*k,R(-.22,.1),ramp(SKY,v),R(.75,.95),9,R(10,16),20))}
+  /* 2 smoke: crimson and umber swirls in the upper sky */
+  for(let i=0;i<200;i++){const u=rnd(),v=Math.pow(rnd(),1.3)*.6,p=rnd(),col=p<.45?[92,18,20]:p<.8?[54,14,14]:[120,40,26];ops.push(drag(u*w,v*h,R(.05,.16)*k,R(.012,.035)*k,R(-.9,.6),jit(col,16),R(.2,.45),6,R(6,10),36))}
+  /* 3 the glow behind the blades: warm light pooling toward the horizon */
+  for(let i=0;i<150;i++){const u=R(-.05,1.05),v=HZ-Math.pow(rnd(),1.6)*.42,lit=1-(HZ-v)/.42,col=jit(lit>.7?[196,146,62]:lit>.4?[150,100,40]:[104,58,26],14);ops.push(drag(u*w,v*h,R(.08,.22)*k,R(.01,.03)*k,R(-.12,.08),col,R(.12,.3)*(.4+lit*.6),6,R(7,12),30))}
+  /* 4 the field of swords, far to near: each is painted upward from the ground */
+  const S=[];for(let i=0;i<56;i++){const z=Math.pow(rnd(),.9);S.push({u:R(-.03,1.03),z})}S.sort((a,b)=>a.z-b.z);
+  for(const o of S){const{u,z}=o,b=.4+z*.6,sc=.4+z*1.2;o.base=(HZ+.014+z*.05)*h;o.bw=.0042*k*sc;ops.push(sword(u*w,o.base,(.11+z*.2+R(0,.13))*h,-Math.PI/2+R(-.22,.22),o.bw,b,R(14,24),k*(.0034+(1-z)*.0042)))}
+  /* 5 dark ground with gold catching the light near the blades; earth heaped over each sword's foot */
+  for(const o of S)for(let j=0;j<3;j++)ops.push(drag(o.u*w+R(-1,1)*o.bw*3,o.base+R(.2,1.6)*o.bw,o.bw*R(9,16),o.bw*R(2,3.5),R(-.06,.06),jit(ramp(SKY,o.base/h+.03),8),R(.8,.95),5,R(5,8),30))
+  for(let i=0;i<120;i++){const u=R(-.05,1.05),v=HZ+.02+Math.pow(rnd(),.8)*(1-HZ);ops.push(drag(u*w,v*h,R(.1,.26)*k,R(.008,.025)*k,R(-.04,.04),jit(ramp(SKY,v),10),R(.4,.7),6,R(8,12),30))}
+  for(let i=0;i<90;i++){const s0=S[Math.floor(rnd()*S.length)],v=HZ+.012+R(0,.05);ops.push(drag((s0.u+R(-.04,.04))*w,v*h,R(.02,.08)*k,R(.002,.006)*k,R(-.03,.03),jit([214,160,70],14),R(.12,.4)*(.4+s0.z*.6),3,R(5,8),30,.02))}
+  /* 7 embers: painted in only when motion is reduced; otherwise they drift live on the motes canvas */
+  if(still)for(let i=0;i<140;i++){const X=rnd()*w,Y=R(.05,HZ+.04)*h,sz=R(.0006,.0018)*k,col=rnd()<.6?[250,214,140]:[232,140,60],a=R(.5,.95);ops.push(pop(x=>{x.fillStyle=rgba(col,a*.25);x.beginPath();x.arc(X,Y,sz*3,0,7);x.fill();x.fillStyle=rgba(col,a);x.beginPath();x.arc(X,Y,sz,0,7);x.fill()},60))}
+  seed=777;return ops;
+};
+const paintBg=(animate,done)=>{
+  if(painting)cancelAnimationFrame(painting.raf);
+  const q=.6,w=Math.round(innerWidth*q),h=Math.round(innerHeight*q);bgW=innerWidth;bg.width=w;bg.height=h;
+  const x=bg.getContext('2d');x.lineCap='round';x.fillStyle='#e9e2d0';x.fillRect(0,0,w,h);
+  for(let i=0;i<500;i++){x.fillStyle=`rgba(${rnd()<.5?'255,250,238':'200,190,170'},.08)`;x.fillRect(rnd()*w,rnd()*h,1+rnd()*60,1)}
+  const ops=plan(w,h),SP=2.2;let i=0,frame=0;const act=[];
+  const finish=()=>{if(painting)cancelAnimationFrame(painting.raf);for(const a of act)a.op.draw(x,a.p,1);act.length=0;while(i<ops.length){const o=ops[i++];o.draw(x,0,1)}painting=null;body.classList.add('painted');const d=done;done=null;d&&d()};
+  if(!animate)return finish();
+  const step=()=>{frame++;
+    for(let j=act.length-1;j>=0;j--){const a=act[j],np=Math.min(1,a.p+SP/a.op.dur);a.op.draw(x,a.p,np);a.p=np;if(np>=1)act.splice(j,1)}
+    let pops=0;while(i<ops.length&&act.length<ops[i].conc*SP){const o=ops[i];if(o.dur===1){if(pops>=o.conc*SP)break;o.draw(x,0,1);pops++;i++}else{act.push({op:o,p:0});i++}}
+    if(i>=ops.length&&!act.length)return finish();painting.raf=requestAnimationFrame(step)};
+  painting={raf:requestAnimationFrame(step),finish};
+};
+let rbt;addEventListener('resize',()=>{clearTimeout(rbt);rbt=setTimeout(()=>{if(!painting&&Math.abs(innerWidth-bgW)>200)paintBg(false);placeLine()},200)});
+
+/* ---------- content ---------- */
+const K=t=>`<b class="kw">${t}</b>`,N=t=>`<span class="num">${t}</span>`;
+const bar=(k,v,w,r)=>`<div class="stat"><div class="k">${k}<b>${v}</b></div><div class="bar${r==='b'?' blue':r?' red':''}" style="--w:${w}%"></div></div>`;
+const made=a=>`<p class="made">Made with ${a.slice(0,-1).map(t=>`<b>${t}</b>`).join(', ')} and <b>${a[a.length-1]}</b>.</p>`;
+const tiles=a=>`<div class="tiles">${a.map((n,i)=>`<div class="tile" style="--i:${i};--st:var(--st${i%6})"><b>${n}</b></div>`).join('')}</div>`;
+const entry=(t,m,meta,p,pts,tools,links)=>({t,m,d:()=>`<h2>${t}</h2><div class="prule"></div><p class="meta">${meta}</p><p class="lead">${p}</p>${pts.length?`<ul class="pts">${pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${tools?made(tools):''}${links.length?`<div class="acts">${links.map(([u,l])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}`});
+const crow=(i,label,v,copyV,href)=>`<div class="crow" style="--i:${i}"><span class="cl">${label}</span><span class="cv">${v}</span><span class="ca">${copyV?`<button class="btn" data-copy="${copyV}">Copy</button>`:''}${href?`<a class="btn" href="${href}" target="_blank" rel="noopener">Open</a>`:''}</span></div>`;
+/* MGIF Studio: an overview with its games side by side; each game opens its own page */
+const GP=id=>[['https://play.google.com/store/apps/details?id='+id+'&gl=us','Google Play']];
+const GAMES=[
+  {t:'Goods Sort',tag:'Hyper-casual',p:`A ${K('hyper-casual')} mobile game where players organise scattered products by moving them between shelves to group identical items together.`,links:[]},
+  {t:'Bomberman Party Blast',tag:'Multiplayer party',p:`A ${K('multiplayer party game')} of strategic water balloon battles, where players place balloons, set ${K('traps')} and dodge attacks across ${K('competitive')}, ${K('Battle Royale')} and ${K('co-op boss')} modes.`,links:GP('com.bomber.party.blast.puzzle')},
+  {t:'Block Craft: Village Build 3D',tag:'Voxel sandbox',p:`A creative ${K('voxel sandbox')} game where players explore an endless block world, build freely or from ${K('blueprints')}, raise ${K('pets')} and grow their own ${K('villages')}.`,links:GP('com.block.craft.village.build')},
+  {t:'Wall Kick: Soccer Trick Shot',tag:'Physics puzzle',p:`A ${K('physics')} soccer puzzle game where players swipe to kick and bounce the ball off walls and moving obstacles into the goal, across ${K('50 levels')}.`,links:GP('com.wall.kick.soccer.trick.shot')},
+  {t:'Dragon Adventure: Hatch Island',tag:'Dragon-raising',p:`A ${K('dragon-raising')} game where players hatch, train, evolve and ${K('breed')} dragons, expand their islands and lead their team in ${K('turn-based elemental battles')}.`,links:GP('com.dragon.adventure.hatch.island')}];
+const studio=()=>`<h2>MGIF Studio</h2><div class="prule"></div><div class="facts"><div><span>Role</span><b>Unity Developer</b></div><div><span>Period</span><b>05/2026 – now</b></div></div><p>Building ${K('mobile games')} in ${K('Unity')} as part of the studio team.</p><p class="glab">Projects</p><div class="gbtns">${GAMES.map((g,i)=>`<button type="button" class="gbtn" data-game="${i}" style="--i:${i}">${g.t}<i>›</i></button>`).join('')}</div>`;
+const gamePage=i=>{const g=GAMES[i];return`<button type="button" class="back" data-back><i>‹</i>MGIF Studio</button><h2>${g.t}</h2><div class="prule"></div><p class="lead">${g.p}</p>${g.links.length?`<div class="acts">${g.links.map(([u,l])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}`};
+/* personal projects: a preview card per project, a full dossier on demand */
+const PROJ=[
+  {t:'Tactic Strike',year:'2026',period:'12/2026',type:'Browser FPS',platform:'itch.io · Browser',role:'Solo developer',
+   short:`A fast-paced, casual ${K('FPS')} with ${K('tactical movement')}, playable in the browser.`,
+   overview:`A fast-paced, casual first-person shooter with tactical movement, built to be played straight in the browser.`,
+   features:[`${K('4 game modes')} across ${K('5 maps')} of various biomes`,`${K('8 weapons')} to choose from`,`Runs in the ${K('browser')}, no install needed`],
+   tools:['HTML','Claude'],links:[['https://namhgih.itch.io/tactic-strike','Play on itch.io']],shots:['img/tactic-strike/1.png']},
+  {t:'MechaScorpion',year:'2025',period:'09/2025 – 12/2025',type:'Bullet-hell',platform:'itch.io · Unity',role:'Solo developer, 3D modeller, audio editor',
+   short:`A ${K('bullet-hell')} game where the player battles a ${K('mechanical scorpion')}.`,
+   overview:`A bullet-hell game where the player engages in battle with a mechanical scorpion, choosing between shields with different defensive and counter-offensive abilities while dodging every attack coming their way.`,
+   features:[`Different types of ${K('shields')}, from ${K('block')} and ${K('parry')} to ${K('laser guns')} and full-fledged ${K('railguns')}`,`Dodge incoming attacks while choosing when to defend and when to strike back`,`Optimised in scripts through ${K('batching')}, ${K('draw call')} management and ${K('object pooling')} for projectiles`],
+   tools:['C#','Unity','Blender','GIMP','Audacity'],links:[['https://namhgih.itch.io/mechascorpion','Play on itch.io']],pos:'50% 4%',shots:['4.png','2.png','3.png','1.png','cover.png'].map(f=>'img/mechascorpion/'+f)},
+  {t:'Diving Job',year:'2025',period:'02/2025 – 09/2025',type:'Horror',platform:'itch.io · Unity',role:'Solo developer, 3D modeller, audio editor',
+   short:`A short ${K('horror')} game where the player is a ${K('salvage diver')} and ${K('marine archaeologist')}.`,
+   overview:`A short horror game where the player plays as a salvage diver and marine archaeologist, searching the map for points of interest and objectives.`,
+   features:[`Find, scan and ${K('photograph')} points of interest and objectives, through scripts and UI interaction`,`${K('Scripted events')} with visual and sound effects, in maps built from 3D models and the ${K('Unity Terrain')} system`,`Optimised through ${K('batching')}, ${K('draw call')} management and ${K('LOD groups')}`],
+   tools:['C#','Unity','Blender','GIMP','Audacity'],links:[['https://namhgih.itch.io/diving-job','Play on itch.io']],shots:['4.png','2.png','3.png','1.png','cover.png'].map(f=>'img/diving-job/'+f)},
+  {t:'ze_Twisted_Valley',year:'2022',period:'07/2022 – 12/2022',type:'Community map',platform:'CS:GO · Source Engine',role:'Solo creator, 3D modeller, audio editor',
+   short:`A ${K('Counter-Strike: Global Offensive')} community map set in an ${K('ancient desert city')}.`,
+   overview:`A Counter-Strike: Global Offensive community map where players travel through an ancient city in the desert, using magical items, guns and teamwork to solve puzzles, defeat the boss and repel the hordes of zombies.`,
+   features:[`Travel through an ${K('ancient city in the desert')}`,`${K('Magical items')}, guns and teamwork against hordes of ${K('zombies')}`,`${K('Puzzles')} along the way and a ${K('boss')} to defeat`],
+   tools:['Source Engine','Squirrel','Blender','GIMP','Audacity'],links:[['https://gamebanana.com/mods/417540','View on GameBanana']],shots:[1,2,3,4,5,6,7,8].map(n=>`img/ze_twisted_valley/${n}.jpg`)}];
+const P0=1; /* the projects sit after MGIF Studio in the Expeditions list */
+const pad2=n=>String(n).padStart(2,'0');
+const facts=p=>`<div class="facts">${[['Period',p.period],['Role',p.role],['Platform',p.platform]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+const plinks=p=>p.links.map(([u,l])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('');
+const shot=(p,i,cls)=>p.shots.length?`<button type="button" class="${cls}" data-gallery="${i}" aria-label="Open screenshots of ${p.t}"><img src="${p.shots[0]}"${p.pos?` style="object-position:${p.pos}"`:''} alt="${p.t} screenshot" decoding="async" onerror="this.parentNode.remove()"><span>${p.shots.length} screenshot${p.shots.length>1?'s':''}</span></button>`:'';
+const preview=i=>{const p=PROJ[i],n=PROJ.length;return`${shot(p,i,'pshot')}
+  <div class="nameplate"><h2>${p.t}</h2></div><div class="prule"></div>
+  <p class="pshort">${p.short}</p>${facts(p)}
+  <div class="pacts"><button type="button" class="btn more" data-dossier="${i}">More info</button>${plinks(p)}</div>
+  <div class="pnav"><button type="button" class="parr" data-goto="${P0+i-1}" ${i?'':'disabled'} aria-label="Previous project">‹</button><span class="pcount">${pad2(i+1)} / ${pad2(n)}</span><span class="pdots">${PROJ.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span><button type="button" class="parr" data-goto="${P0+i+1}" ${i<n-1?'':'disabled'} aria-label="Next project">›</button></div>`};
+const dossier=i=>{const p=PROJ[i];return`<article class="dwin" role="dialog" aria-modal="true" aria-label="${p.t} details"><button type="button" class="dclose" data-close aria-label="Close">×</button>
+  <header><span>Expedition dossier</span><h2>${p.t}</h2></header><div class="prule"></div><div class="dtop${p.shots.length?'':' noimg'}">${shot(p,i,'dshot')}${facts(p)}</div>
+  <section class="dsec"><h4>Overview</h4><p>${p.overview}</p></section>
+  <div class="dcols"><section class="dsec"><h4>Feature loadout</h4><ul class="pts">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul></section>
+  <section class="dsec"><h4>Tool set</h4><div class="chips">${p.tools.map(t=>`<span>${t}</span>`).join('')}</div></section></div>
+  <footer class="acts">${plinks(p)}</footer></article>`};
+const TABS=[
+ {id:'about',t:'About',s:'Who I am',items:[
+  {t:'Profile',d:()=>`<h2>Profile</h2><div class="prule"></div><p class="quote">Passionate about ${K('software development')} and ${K('game development')}, eager to expand my horizons and seek new challenges and opportunities.</p><p>I'm looking forward to putting my skills to the test, so I can keep growing professionally.</p>`},
+  {t:'Education',m:'2021–2025',d:()=>`<h2>Ho Chi Minh University of Science</h2><div class="prule"></div><p class="meta">2021 to 2025</p>${bar('GPA','8.5 / 10.0',85)}<p>Major: ${K('Software Engineering')}<br>Degree: ${K('Bachelor')}</p>`},
+  {t:'Stats',d:()=>`<h2>Stats</h2><div class="prule"></div>${bar('GPA, Software Engineering','8.5 / 10',85)}${bar('English','IELTS 7.5',83,'b')}${bar('Games and maps released solo','3',100,1)}${bar('Degree','Bachelor, 2025',100)}`}]},
+ {id:'skills',t:'Skills',s:'Five disciplines',items:[
+  {t:'Languages',m:'7',d:()=>`<h2>Languages</h2><div class="prule"></div>${tiles(['HTML','CSS','JavaScript','TypeScript','Python','Java','C#'])}`},
+  {t:'Frameworks',m:'4',d:()=>`<h2>Frameworks</h2><div class="prule"></div>${tiles(['Node.js','Express.js','gRPC','React Native'])}`},
+  {t:'Databases',m:'3',d:()=>`<h2>Databases</h2><div class="prule"></div>${tiles(['MySQL','Firebase','MongoDB'])}`},
+  {t:'Engines',m:'3',d:()=>`<h2>Engines</h2><div class="prule"></div>${tiles(['Unity','Godot','Source Engine'])}`},
+  {t:'Tools',m:'6',d:()=>`<h2>Tools</h2><div class="prule"></div>${tiles(['GitHub','Docker','Postman','Blender','GIMP','Audacity'])}`}]},
+ {id:'expeditions',t:'Expeditions',s:'Work and projects',items:[
+  {sec:'Work Experience',t:'MGIF Studio',m:'2026–now',d:()=>studio()},
+  ...PROJ.map((p,i)=>({...(i?{}:{sec:'Personal Projects'}),t:p.t,m:p.year,d:()=>preview(i)}))]},
+ {id:'contact',t:'Contact',s:'Send word',items:[],page:()=>`<h2>Get in touch</h2><div class="prule"></div><div class="clist">${
+  crow(0,'Email','dev.nakhoa241003@gmail.com','dev.nakhoa241003@gmail.com','mailto:dev.nakhoa241003@gmail.com')+
+  crow(2,'GitHub','github.com/HaiMengg','','https://github.com/HaiMengg')+
+  crow(3,'itch.io','namhgih.itch.io','','https://namhgih.itch.io/')}</div>`}
+];
+
+/* ---------- menu state ---------- */
+const replay=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)};
+const tabsEl=document.getElementById('tabs'),screen=document.getElementById('screen');
+let tab=0,sel=0,busy=false,ready=false;const memo={};
+tabsEl.innerHTML=`<i class="key" data-step="-1">Q</i>`+TABS.map((t,i)=>`<button class="tab" data-t="${i}">${t.t}</button>`).join('')+`<i class="key" data-step="1">E</i><span class="hl" id="hl"></span>`;
+const hl=document.getElementById('hl');
+let hlT;const placeLine=wipe=>{const b=tabsEl.querySelector('.tab.on');if(!b)return;const put=()=>{hl.style.left=(b.offsetLeft-8)+'px';hl.style.width=(b.offsetWidth+16)+'px';hl.classList.remove('off');replay(hl,'hl')};
+  clearTimeout(hlT);if(wipe===true&&!still&&hl.style.width){hl.classList.add('off');hlT=setTimeout(put,200)}else put()};
+const render=()=>{
+  const T=TABS[tab];
+  tabsEl.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',i===tab));placeLine(true);
+  screen.classList.remove('out');
+  screen.innerHTML=`<section class="list"><div class="ttl"><h1>${T.t}</h1></div><div role="listbox" aria-label="${T.t}">${T.items.map((it,i)=>{const hd=it.sec?`<div class="sec">${it.sec}</div>`:'',tag=it.act?.href?'a':'button',attr=it.act?.href?`href="${it.act.href}" target="_blank" rel="noopener"`:'type="button"';
+    return `${hd}<${tag} class="it" role="option" data-i="${i}" ${attr} style="--i:${i};--a:${(i%2?.7:-.7)}deg;--st:var(--st${(i+tab)%6});--rd:var(--rd${i%2})"><span class="in"><i class="key">${i+1}</i><span class="t">${it.t}</span>${it.m?`<span class="m">${it.m}</span>`:''}</span></${tag}>`}).join('')}</div></section><section class="slab" aria-live="polite"><div class="pin" id="pin"></div></section>`;
+  body.classList.toggle('pg',!!T.page);
+  if(T.page){screen.querySelector('[role=listbox]').remove();document.getElementById('pin').innerHTML=T.page();return}
+  focus(sel,true);
+};
+const focus=(i,force)=>{
+  const its=TABS[tab].items;if(!its.length)return;i=(i+its.length)%its.length;if(i===sel&&!force)return;sel=i;memo[tab]=i;
+  screen.querySelectorAll('.it').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+  const pin=document.getElementById('pin');pin.innerHTML=its[i].d();replay(pin,'pin');
+};
+const goTab=(n,instant)=>{
+  n=(n+TABS.length)%TABS.length;if(n===tab&&!instant)return;
+  history.replaceState(null,'','#'+TABS[n].id);
+  if(instant||still){tab=n;sel=memo[tab]??0;render();return}
+  busy=true;screen.classList.add('out');
+  setTimeout(()=>{tab=n;sel=memo[tab]??0;render();busy=false},240);
+};
+const use=i=>{const it=TABS[tab].items[i];if(!it)return;focus(i);burstAt(i);if(it.act?.copy)copy(it.act.copy);else if(innerWidth<=900)document.querySelector('.slab').scrollIntoView({behavior:'smooth',block:'start'})};
+
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)goTab(+b.dataset.t);const k=e.target.closest('[data-step]');if(k)goTab(tab+ +k.dataset.step)});
+screen.addEventListener('mouseover',e=>{const b=e.target.closest('.it');if(b&&!busy&&matchMedia('(hover:hover)').matches)focus(+b.dataset.i)});
+screen.addEventListener('click',e=>{const b=e.target.closest('.it');if(b){if(!b.href)e.preventDefault();use(+b.dataset.i)}const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);const gt=e.target.closest('[data-goto]');if(gt&&!gt.disabled)focus(+gt.dataset.goto);const ds=e.target.closest('[data-dossier]');if(ds)openDossier(+ds.dataset.dossier);const g=e.target.closest('[data-game]');if(g)openPin(gamePage(+g.dataset.game),'[data-back]');if(e.target.closest('[data-back]'))openPin(studio(),`[data-game]`)});
+const dz=document.getElementById('dossier');let dzLast=null;
+const openDossier=i=>{dzLast=document.activeElement;dz.innerHTML=dossier(i);dz.hidden=false;dz.classList.remove('out');void dz.offsetWidth;dz.classList.add('show');dz.querySelector('[data-close]').focus({preventScroll:true})};
+const closeDossier=()=>{if(dz.hidden)return;dz.classList.remove('show');dz.classList.add('out');setTimeout(()=>{dz.hidden=true;dz.classList.remove('out');dzLast?.focus?.({preventScroll:true})},still?0:260)};
+dz.addEventListener('click',e=>{if(e.target===dz||e.target.closest('[data-close]'))closeDossier()});
+const gz=document.getElementById('gallery');let gp=0,gi=0,gzLast=null;
+const gShow=()=>{const L=PROJ[gp].shots;gz.querySelector('img').src=L[gi];gz.querySelector('.gcount').textContent=`${pad2(gi+1)} / ${pad2(L.length)}`};
+const openGallery=i=>{gzLast=document.activeElement;gp=i;gi=0;const L=PROJ[i].shots;gz.innerHTML=`<div class="gwin" role="dialog" aria-modal="true" aria-label="${PROJ[i].t} screenshots"><button type="button" class="dclose" data-gclose aria-label="Close">×</button>${L.length>1?'<button type="button" class="gnav prev" data-gstep="-1" aria-label="Previous screenshot">‹</button>':''}<img alt="${PROJ[i].t} screenshot"><span class="gcount"></span>${L.length>1?'<button type="button" class="gnav next" data-gstep="1" aria-label="Next screenshot">›</button>':''}</div>`;gShow();gz.hidden=false;void gz.offsetWidth;gz.classList.add('show');gz.querySelector('[data-gclose]').focus({preventScroll:true})};
+const closeGallery=()=>{gz.classList.remove('show');gz.hidden=true;gzLast?.focus?.({preventScroll:true})};
+const gStep=d=>{const L=PROJ[gp].shots;gi=(gi+d+L.length)%L.length;gShow()};
+gz.addEventListener('click',e=>{const st=e.target.closest('[data-gstep]');if(st){gStep(+st.dataset.gstep);return}if(e.target===gz||e.target.closest('[data-gclose]'))closeGallery()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gallery]');if(g)openGallery(+g.dataset.gallery)});
+const openPin=(html,focusSel)=>{const pin=document.getElementById('pin');pin.innerHTML=html;replay(pin,'pin');pin.scrollTop=0;pin.querySelector(focusSel)?.focus({preventScroll:true})};
+addEventListener('keydown',e=>{
+  if(!gz.hidden){if(e.key==='Escape')closeGallery();else if(e.key==='ArrowLeft')gStep(-1);else if(e.key==='ArrowRight')gStep(1);e.preventDefault();return}
+  if(!dz.hidden){if(e.key==='Escape'){closeDossier();e.preventDefault()}return}
+  if(!ready||e.ctrlKey||e.metaKey||e.altKey||busy)return;const k=e.key,K=k.toUpperCase();
+  if(K==='Q'||k==='PageUp'){goTab(tab-1);return}
+  if(K==='E'||k==='PageDown'){goTab(tab+1);return}
+  if(k==='ArrowRight'&&!e.target.closest('.tab')){goTab(tab+1);return}
+  if(k==='ArrowLeft'&&!e.target.closest('.tab')){goTab(tab-1);return}
+  if(k==='Escape'||k==='Backspace'){const b=screen.querySelector('[data-back]');if(b){b.click();e.preventDefault();return}}
+  if(k==='ArrowDown'){focus(sel+1);e.preventDefault()}
+  else if(k==='ArrowUp'){focus(sel-1);e.preventDefault()}
+  else if(k==='Enter'&&!e.target.closest('.btn,.tab,.it,.gbtn,.back')){const it=TABS[tab].items[sel];if(!it)return;if(it.act?.href)screen.querySelectorAll('.it')[sel].click();else use(sel);e.preventDefault()}
+  else if(/^[1-9]$/.test(k)&&+k<=TABS[tab].items.length)focus(+k-1);
+});
+const tabOf=h=>TABS.findIndex(t=>'#'+t.id===(h==='#character'||h==='#journal'?'#about':h==='#work'||h==='#projects'?'#expeditions':h));
+addEventListener('hashchange',()=>{const n=tabOf(location.hash);if(n>-1)goTab(n)});
+
+const toast=document.getElementById('toast');let tt;
+const show=m=>{toast.textContent=m;toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)};
+const copy=v=>{try{navigator.clipboard.writeText(v).then(()=>show('Copied '+v),()=>show('Copy blocked here: '+v))}catch(_){show('Copy blocked here: '+v)}};
+
+/* opening: the backdrop paints itself, then the menu brushes in; a click or key finishes it at once */
+const startTab=Math.max(0,tabOf(location.hash));
+const start=()=>{if(ready)return;ready=true;body.classList.remove('boot');tab=startTab;render()};
+if(still){paintBg(false);start()}
+else{paintBg(true,()=>setTimeout(start,250));const skip=()=>{if(painting)painting.finish()};addEventListener('pointerdown',skip,{once:true});addEventListener('keydown',skip,{once:true})}
+document.fonts?.ready.then(placeLine);
+
+/* a few drifting petals; the loop sleeps when the tab is hidden */
+const cv=document.getElementById('motes'),cx=cv.getContext('2d');
+let W=0,H=0,P=[],B=[];
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W;cv.height=H};
+const make=init=>({x:Math.random()*W,y:init?Math.random()*H:H+20,s:1.2+Math.random()*2.2,vx:(Math.random()-.3)*.4,vy:-(.2+Math.random()*.4),w:Math.random()*6.28,a:Math.random()*6.28,c:Math.random()<.55?'#f2cf7e':Math.random()<.5?'#e08a3c':'#fff0c8',o:.3+Math.random()*.45});
+const ro=new ResizeObserver(()=>{size();if(!P.length)P=Array.from({length:Math.round(Math.min(26,W/50))},()=>make(true))});ro.observe(body);
+const petal=(p,o)=>{cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(1,Math.abs(Math.sin(p.w))*.6+.4);cx.globalAlpha=o;cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,-p.s);cx.quadraticCurveTo(p.s*.8,0,0,p.s);cx.quadraticCurveTo(-p.s*.8,0,0,-p.s);cx.fill();cx.restore()};
+const burstAt=i=>{if(still)return;const k=screen.querySelectorAll('.it .key')[i];if(!k)return;const r=k.getBoundingClientRect();for(let j=0;j<16;j++){const a=Math.random()*6.28,v=1.5+Math.random()*3.5;B.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,s:3+Math.random()*4,a:Math.random()*6.28,w:Math.random()*6,l:45+Math.random()*25,c:Math.random()<.5?'#d4b06a':Math.random()<.5?'#b2243a':'#efe7d2'})}};
+const glow={};for(const c of['250,214,140','232,140,60']){const g=document.createElement('canvas');g.width=g.height=64;const x=g.getContext('2d'),r=x.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,`rgba(${c},1)`);r.addColorStop(.2,`rgba(${c},.62)`);r.addColorStop(.5,`rgba(${c},.2)`);r.addColorStop(1,`rgba(${c},0)`);x.fillStyle=r;x.fillRect(0,0,64,64);glow[c]=g}
+const EZ=.69,ER=(a,b)=>a+Math.random()*(b-a);let E=[],ef=0;
+const ember=init=>{const k=Math.max(W,H),y0=init?ER(.05,EZ+.04)*H:ER(EZ-.02,EZ+.05)*H;return{x:Math.random()*W,y:y0,y0:init?H:y0,r:ER(.0006,.0018)*k,c:Math.random()<.6?'250,214,140':'232,140,60',a:ER(.5,.95),vx:ER(-.06,.1),vy:-ER(.05,.22),ph:Math.random()*6.28,f:ER(.6,1.6)}};
+const embers=()=>{if(E.length!==140||Math.abs(E.W-W)>200){E=Array.from({length:140},()=>ember(true));E.W=W}
+  if(body.classList.contains('painted'))ef=Math.min(1,ef+.02);if(!ef)return;
+  for(const e of E){e.ph+=.02*e.f;e.x+=e.vx+Math.sin(e.ph*.7)*.12;e.y+=e.vy;
+    if(e.y<-10||e.x<-10||e.x>W+10){Object.assign(e,ember(false));continue}
+    const o=e.a*ef*(.7+.3*Math.sin(e.ph*2))*Math.min(1,(e.y0-e.y)/40,e.y/(H*.08));if(o<=0)continue;
+    const g=glow[e.c],d=e.r*11;cx.globalAlpha=o*.6;cx.drawImage(g,e.x-d/2,e.y-d/2,d,d)}cx.globalAlpha=1};
+const tick=()=>{
+  if(!document.hidden){cx.clearRect(0,0,W,H);embers();
+  for(const p of P){p.w+=.015;p.x+=p.vx+Math.sin(p.w)*.3;p.y+=p.vy;p.a+=.01;if(p.y<-20||p.x<-20||p.x>W+20)Object.assign(p,make(false));petal(p,p.o*(.6+.4*Math.sin(p.w*3)))}
+  for(const b of B){b.x+=b.vx;b.y+=b.vy;b.vx*=.95;b.vy=b.vy*.95+.06;b.a+=.08;b.w+=.1;b.l--;petal(b,Math.min(1,b.l/30))}
+  B=B.filter(b=>b.l>0)}
+  requestAnimationFrame(tick)};
+if(!still)requestAnimationFrame(tick);
+}
+</script>
+<script>
+/* floating rocks: they lift out of the ground once the painting is done and drift up, very slowly */
+{
+const body=document.body,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('rocks'),cx=cv.getContext('2d'),HZ=.69;let W=0,H=0,R=[],t0=0,last=0;
+const sprite=r=>{const c=document.createElement('canvas'),n=Math.ceil(r*3);c.width=c.height=n;paintRock(c.getContext('2d'),n/2,n/2,r);return c};
+const make=(z,first)=>{const k=Math.max(W,H),r=(.003+Math.pow(z,2.4)*.013)*k;return{z,r,img:sprite(r),u:Math.random(),y:0,lift:0,
+  delay:first?Math.random()*14:Math.random()*6,v:(10+z*26)*(H/900),ph:Math.random()*6.3,rot:(Math.random()-.5)*.4}};
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W;cv.height=H;if(!R.length){R=Array.from({length:Math.round(Math.min(46,W/32))},()=>make(Math.random(),true)).sort((a,b)=>a.z-b.z)}};
+size();addEventListener('resize',()=>{const w0=W;size();if(Math.abs(W-w0)>200){const z=R.map(o=>o.z);R=z.map(v=>Object.assign(make(v,false),{lift:0}))}});
+const ground=o=>(HZ+.012+o.z*.05)*H;
+const draw=t=>{cx.clearRect(0,0,W,H);
+  for(const o of R){const age=t-o.delay;if(age<0)continue;o.lift=age*o.v;const g=ground(o),y=g+o.r*.6-o.lift,x=o.u*W+Math.sin(age*.12+o.ph)*6;
+    if(y<-o.r*2){Object.assign(o,make(o.z,false),{delay:t+Math.random()*4});continue}
+    const a=Math.min(1,o.lift/(o.r*2.4+16));cx.globalAlpha=a;cx.save();cx.translate(x,y);cx.rotate(o.rot+Math.sin(age*.08+o.ph)*.12);cx.drawImage(o.img,-o.img.width/2,-o.img.height/2);cx.restore()}
+  cx.globalAlpha=1};
+if(still){for(const o of R){o.delay=0;o.lift=Math.random()*(ground(o)+o.r)}const t=0;cx.clearRect(0,0,W,H);for(const o of R){const y=ground(o)-o.lift;cx.drawImage(o.img,o.u*W-o.img.width/2,y-o.img.height/2)}}
+else{const loop=now=>{requestAnimationFrame(loop);if(!body.classList.contains('painted')||document.hidden)return;if(!t0)t0=now;if(now-last<33)return;last=now;draw((now-t0)/1000)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>
