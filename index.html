@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nguyễn Anh Khoa</title>
-<meta name="claude:search" content="An interactive CV styled as a painterly RPG pause menu. Tabs for about, skills, expeditions (work experience and personal projects) and contact sit across the top; each screen lists entries on bristly ink brush strokes with the details on a large brushed ink slab, over a hand-painted night backdrop of navy sky, pale clouds, lamplit skyline and a crimson flower field that paints itself stroke by stroke on a primed canvas when the page opens; menu pieces paint on and wipe off with a dry-brush edge. Keyboard and mouse driven; also a game-UI resume or portfolio.">
+<meta name="claude:search" content="An interactive CV styled as a painterly RPG pause menu. Tabs for about, skills, experience (work experience and personal projects) and contact sit across the top; each screen lists entries on bristly ink brush strokes with the details on a large brushed ink slab, over a hand-painted night backdrop of navy sky, pale clouds, lamplit skyline and a crimson flower field that paints itself stroke by stroke on a primed canvas when the page opens; menu pieces paint on and wipe off with a dry-brush edge. Keyboard and mouse driven; also a game-UI resume or portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -226,6 +226,8 @@ button.game:hover .gopen i{transform:translateX(4px)}
 .dclose:focus,.parr:focus,.btn.more:focus{outline:none}
 .dclose:focus-visible,.parr:focus-visible,.btn.more:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 .pshort{font-size:clamp(18px,1.4vw,20px);margin:4px 0 0}
+.phook{margin:8px 0 0;font:italic clamp(16px,1.2vw,18px)/1.45 "Crimson Pro",Georgia,serif;color:#d9d2c2}
+.phook span{display:block;margin-bottom:1px;font:13px "IM Fell English SC",Georgia,serif;font-style:normal;letter-spacing:.14em;color:var(--gold)}
 .dclose:hover{color:var(--gold)}
 .dsec h4{margin:16px 0 6px;font:15px "IM Fell English SC",Georgia,serif;font-weight:400;letter-spacing:.14em;color:var(--gold)}
 .dsec p{margin:0}
@@ -257,7 +259,7 @@ button.game:hover .gopen i{transform:translateX(4px)}
 .gnav:focus-visible,.pshot:focus-visible,.dshot:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 @media(max-width:1100px){.dtop{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.gwin img{max-width:100vw}.gnav{top:auto;bottom:10px;transform:none}}
-@media(min-width:901px) and (max-height:840px){.pshot{aspect-ratio:3.2/1;max-height:18vh;margin-bottom:8px}.facts{margin:8px 0 10px;padding:8px 0}.pnav{margin-top:10px}.parr{width:36px;height:36px;font-size:20px}.pin .nameplate span{font-size:15px}}
+@media(min-width:901px) and (max-height:840px){.pshot{aspect-ratio:3.2/1;max-height:18vh;margin-bottom:8px}.facts{margin:8px 0 10px;padding:8px 0}.pnav{margin-top:10px}.phook{margin-top:5px}.parr{width:36px;height:36px;font-size:20px}.pin .nameplate span{font-size:15px}}
 /* legibility: tight dark halo on all UI text */
 .app{text-shadow:0 1px 1px #000,0 0 6px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.5)}
 .tab.on,.tab.on *{text-shadow:none}
@@ -444,54 +446,61 @@ const crow=(i,label,v,copyV,href)=>`<div class="crow" style="--i:${i}"><span cla
 /* MGIF Studio: an overview with its games side by side; each game opens its own page */
 const GP=id=>[['https://play.google.com/store/apps/details?id='+id+'&gl=us','Google Play']];
 const GAMES=[
-  {t:'Goods Sort',tag:'Hyper-casual',p:`A ${K('hyper-casual')} mobile game where players organise scattered products by moving them between shelves to group identical items together.`,links:[]},
-  {t:'Bomberman Party Blast',tag:'Multiplayer party',p:`A ${K('multiplayer party game')} of strategic water balloon battles, where players place balloons, set ${K('traps')} and dodge attacks across ${K('competitive')}, ${K('Battle Royale')} and ${K('co-op boss')} modes.`,links:GP('com.bomber.party.blast.puzzle')},
-  {t:'Block Craft: Village Build 3D',tag:'Voxel sandbox',p:`A creative ${K('voxel sandbox')} game where players explore an endless block world, build freely or from ${K('blueprints')}, raise ${K('pets')} and grow their own ${K('villages')}.`,links:GP('com.block.craft.village.build')},
-  {t:'Wall Kick: Soccer Trick Shot',tag:'Physics puzzle',p:`A ${K('physics')} soccer puzzle game where players swipe to kick and bounce the ball off walls and moving obstacles into the goal, across ${K('50 levels')}.`,links:GP('com.wall.kick.soccer.trick.shot')},
-  {t:'Dragon Adventure: Hatch Island',tag:'Dragon-raising',p:`A ${K('dragon-raising')} game where players hatch, train, evolve and ${K('breed')} dragons, expand their islands and lead their team in ${K('turn-based elemental battles')}.`,links:GP('com.dragon.adventure.hatch.island')}];
+  {t:'Bomby Party: Splash Battle',tag:'Multiplayer party',p:`A ${K('multiplayer party game')} of strategic water balloon battles, where players place balloons, set ${K('traps')} and dodge attacks across ${K('competitive')}, ${K('Battle Royale')} and ${K('co-op boss')} modes.`,why:`Aimed at recreating the most authentic feel of classic ${K('Bomberman')} gameplay, rebuilt for ${K('modern mobile devices')}: the same tense balloon placement and trap-setting, tuned for touch controls and short sessions with friends.`,links:GP('com.bomber.party.blast.puzzle')},
+  {t:'Block Craft: Village Build 3D',tag:'Voxel sandbox',p:`A creative ${K('voxel sandbox')} game where players explore an endless block world, build freely or from ${K('blueprints')}, raise ${K('pets')} and grow their own ${K('villages')}.`,why:`Inspired by ${K('Minecraft')}, but it pushes creative mode further, into something closer to a ${K('management and building sim')}: players don't just build freely, they grow and look after a whole village.`,links:GP('com.block.craft.village.build')},
+  {t:'Wall Kick: Soccer Trick Shot',tag:'Physics puzzle',p:`A ${K('physics')} soccer puzzle game where players swipe to kick and bounce the ball off walls and moving obstacles into the goal, across ${K('50 levels')}.`,why:`Designed first and foremost to be a ${K('fun puzzle game')}: every level is a short challenge that rewards working out the right bounce.`,links:GP('com.wall.kick.soccer.trick.shot')},
+  {t:'Dragon Adventure: Hatch Island',tag:'Dragon-raising',p:`A ${K('dragon-raising')} game where players hatch, train, evolve and ${K('breed')} dragons, expand their islands and lead their team in ${K('turn-based elemental battles')}.`,why:`Built around the pull of ${K('collecting and nurturing')}: hatching and raising dragons gives players something to care about, breeding lets them chase rarer combinations, and turn-based battles give that growing team a purpose. Expanding the island makes progress visible every session.`,links:GP('com.dragon.adventure.hatch.island')}];
 const studio=()=>`<h2>MGIF Studio</h2><div class="prule"></div><div class="facts"><div><span>Role</span><b>Unity Developer</b></div><div><span>Period</span><b>05/2026 – now</b></div></div><p>Building ${K('mobile games')} in ${K('Unity')} as part of the studio team.</p><p class="glab">Projects</p><div class="gbtns">${GAMES.map((g,i)=>`<button type="button" class="gbtn" data-game="${i}" style="--i:${i}">${g.t}<i>›</i></button>`).join('')}</div>`;
-const gamePage=i=>{const g=GAMES[i];return`<button type="button" class="back" data-back><i>‹</i>MGIF Studio</button><h2>${g.t}</h2><div class="prule"></div><p class="lead">${g.p}</p>${g.links.length?`<div class="acts">${g.links.map(([u,l])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}`};
+const gamePage=i=>{const g=GAMES[i];return`<button type="button" class="back" data-back><i>‹</i>MGIF Studio</button><h2>${g.t}</h2><div class="prule"></div><p class="lead">${g.p}</p>${g.why?`<p class="glab">Design intent</p><p>${g.why}</p>`:''}${g.links.length?`<div class="acts">${g.links.map(([u,l])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}`};
 /* personal projects: a preview card per project, a full dossier on demand */
 const PROJ=[
   {t:'Tactic Strike',year:'2026',period:'12/2026',type:'Browser FPS',platform:'itch.io · Browser',role:'Solo developer',
    short:`A fast-paced, casual ${K('FPS')} with ${K('tactical movement')}, playable in the browser.`,
    overview:`A fast-paced, casual first-person shooter with tactical movement, built to be played straight in the browser.`,
+   hook:`Brings the feel of a modern milsim shooter to quick browser sessions.`,
+   why:`An attempt to recreate the feeling of a ${K('modern milsim shooter')}, tactical movement and all, in quick sessions that run straight in the browser.`,
    features:[`${K('4 game modes')} across ${K('5 maps')} of various biomes`,`${K('8 weapons')} to choose from`,`Runs in the ${K('browser')}, no install needed`],
    tools:['HTML','Claude'],links:[['https://namhgih.itch.io/tactic-strike','Play on itch.io']],shots:['img/tactic-strike/1.png']},
   {t:'MechaScorpion',year:'2025',period:'09/2025 – 12/2025',type:'Bullet-hell',platform:'itch.io · Unity',role:'Solo developer, 3D modeller, audio editor',
    short:`A ${K('bullet-hell')} game where the player battles a ${K('mechanical scorpion')}.`,
    overview:`A bullet-hell game where the player engages in battle with a mechanical scorpion, choosing between shields with different defensive and counter-offensive abilities while dodging every attack coming their way.`,
+   hook:`Shield choice drives replayability: overpower the boss, or turn defensive and outlast the timer.`,
+   why:`The choice between shield types is there for ${K('replayability')} and ${K('gameplay variety')}: players can defeat the boss with ${K('extreme firepower')}, or equip themselves with ${K('absolute defence')} and simply wait the timer out. Each run plays differently depending on the style they pick.`,
    features:[`Different types of ${K('shields')}, from ${K('block')} and ${K('parry')} to ${K('laser guns')} and full-fledged ${K('railguns')}`,`Dodge incoming attacks while choosing when to defend and when to strike back`,`Optimised in scripts through ${K('batching')}, ${K('draw call')} management and ${K('object pooling')} for projectiles`],
    tools:['C#','Unity','Blender','GIMP','Audacity'],links:[['https://namhgih.itch.io/mechascorpion','Play on itch.io']],pos:'50% 4%',shots:['4.png','2.png','3.png','1.png','cover.png'].map(f=>'img/mechascorpion/'+f)},
   {t:'Diving Job',year:'2025',period:'02/2025 – 09/2025',type:'Horror',platform:'itch.io · Unity',role:'Solo developer, 3D modeller, audio editor',
    short:`A short ${K('horror')} game where the player is a ${K('salvage diver')} and ${K('marine archaeologist')}.`,
    overview:`A short horror game where the player plays as a salvage diver and marine archaeologist, searching the map for points of interest and objectives.`,
+   hook:`Built to feel oppressive and claustrophobic beneath the surface.`,
+   why:`An attempt to give players a sense of ${K('oppressiveness')} and ${K('claustrophobia')} underwater: the narrow view through the diving helmet and the dark, murky water keep them uneasy while they focus on the job at hand.`,
    features:[`Find, scan and ${K('photograph')} points of interest and objectives, through scripts and UI interaction`,`${K('Scripted events')} with visual and sound effects, in maps built from 3D models and the ${K('Unity Terrain')} system`,`Optimised through ${K('batching')}, ${K('draw call')} management and ${K('LOD groups')}`],
    tools:['C#','Unity','Blender','GIMP','Audacity'],links:[['https://namhgih.itch.io/diving-job','Play on itch.io']],shots:['4.png','2.png','3.png','1.png','cover.png'].map(f=>'img/diving-job/'+f)},
   {t:'ze_Twisted_Valley',year:'2022',period:'07/2022 – 12/2022',type:'Community map',platform:'CS:GO · Source Engine',role:'Solo creator, 3D modeller, audio editor',
    short:`A ${K('Counter-Strike: Global Offensive')} community map set in an ${K('ancient desert city')}.`,
    overview:`A Counter-Strike: Global Offensive community map where players travel through an ancient city in the desert, using magical items, guns and teamwork to solve puzzles, defeat the boss and repel the hordes of zombies.`,
+   hook:`A world with rich lore for players to lose themselves in.`,
+   why:`An ambitious map creation project that aimed to build a ${K('world with rich lore')} for players to ${K('immerse')} themselves in, where the city, its magical items and its boss all belong to one story.`,
    features:[`Travel through an ${K('ancient city in the desert')}`,`${K('Magical items')}, guns and teamwork against hordes of ${K('zombies')}`,`${K('Puzzles')} along the way and a ${K('boss')} to defeat`],
    tools:['Source Engine','Squirrel','Blender','GIMP','Audacity'],links:[['https://gamebanana.com/mods/417540','View on GameBanana']],shots:[1,2,3,4,5,6,7,8].map(n=>`img/ze_twisted_valley/${n}.jpg`)}];
-const P0=1; /* the projects sit after MGIF Studio in the Expeditions list */
+const P0=1; /* the projects sit after MGIF Studio in the Experience list */
 const pad2=n=>String(n).padStart(2,'0');
 const facts=p=>`<div class="facts">${[['Period',p.period],['Role',p.role],['Platform',p.platform]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
 const plinks=p=>p.links.map(([u,l])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('');
 const shot=(p,i,cls)=>p.shots.length?`<button type="button" class="${cls}" data-gallery="${i}" aria-label="Open screenshots of ${p.t}"><img src="${p.shots[0]}"${p.pos?` style="object-position:${p.pos}"`:''} alt="${p.t} screenshot" decoding="async" onerror="this.parentNode.remove()"><span>${p.shots.length} screenshot${p.shots.length>1?'s':''}</span></button>`:'';
 const preview=i=>{const p=PROJ[i],n=PROJ.length;return`${shot(p,i,'pshot')}
   <div class="nameplate"><h2>${p.t}</h2></div><div class="prule"></div>
-  <p class="pshort">${p.short}</p>${facts(p)}
+  <p class="pshort">${p.short}</p>${p.hook?`<p class="phook"><span>Design intent</span>${p.hook}</p>`:''}${facts(p)}
   <div class="pacts"><button type="button" class="btn more" data-dossier="${i}">More info</button>${plinks(p)}</div>
   <div class="pnav"><button type="button" class="parr" data-goto="${P0+i-1}" ${i?'':'disabled'} aria-label="Previous project">‹</button><span class="pcount">${pad2(i+1)} / ${pad2(n)}</span><span class="pdots">${PROJ.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span><button type="button" class="parr" data-goto="${P0+i+1}" ${i<n-1?'':'disabled'} aria-label="Next project">›</button></div>`};
 const dossier=i=>{const p=PROJ[i];return`<article class="dwin" role="dialog" aria-modal="true" aria-label="${p.t} details"><button type="button" class="dclose" data-close aria-label="Close">×</button>
-  <header><span>Expedition dossier</span><h2>${p.t}</h2></header><div class="prule"></div><div class="dtop${p.shots.length?'':' noimg'}">${shot(p,i,'dshot')}${facts(p)}</div>
-  <section class="dsec"><h4>Overview</h4><p>${p.overview}</p></section>
+  <header><span>Experience dossier</span><h2>${p.t}</h2></header><div class="prule"></div><div class="dtop${p.shots.length?'':' noimg'}">${shot(p,i,'dshot')}${facts(p)}</div>
+  <section class="dsec"><h4>Overview</h4><p>${p.overview}</p></section>${p.why?`<section class="dsec"><h4>Design intent</h4><p>${p.why}</p></section>`:''}
   <div class="dcols"><section class="dsec"><h4>Feature loadout</h4><ul class="pts">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul></section>
   <section class="dsec"><h4>Tool set</h4><div class="chips">${p.tools.map(t=>`<span>${t}</span>`).join('')}</div></section></div>
   <footer class="acts">${plinks(p)}</footer></article>`};
 const TABS=[
  {id:'about',t:'About',s:'Who I am',items:[
-  {t:'Profile',d:()=>`<h2>Profile</h2><div class="prule"></div><p class="quote">Passionate about ${K('software development')} and ${K('game development')}, eager to expand my horizons and seek new challenges and opportunities.</p><p>I'm looking forward to putting my skills to the test, so I can keep growing professionally.</p>`},
+  {t:'Profile',d:()=>`<h2>Profile</h2><div class="prule"></div><p class="quote">I want to understand ${K('what keeps players playing')}, and I learn whatever it takes to build it.</p><p>I started in 2022 with ${K('ze_Twisted_Valley')}, a CS:GO community map in the Source Engine, scripting it in Squirrel and making my own ${K('3D models')}, ${K('textures')} and ${K('sound')}.</p><p>In 2025 I moved to Unity and released two solo games, ${K('Diving Job')} and ${K('MechaScorpion')}, optimising them through batching, draw call management, object pooling and LOD groups.</p><p>Since 05/2026 I've been a ${K('Unity Developer at MGIF Studio')}, building mobile games in a team, while still making my own projects on the side, most recently ${K('Tactic Strike')}.</p>`},
   {t:'Education',m:'2021–2025',d:()=>`<h2>Ho Chi Minh University of Science</h2><div class="prule"></div><p class="meta">2021 to 2025</p>${bar('GPA','8.5 / 10.0',85)}<p>Major: ${K('Software Engineering')}<br>Degree: ${K('Bachelor')}</p>`},
   {t:'Stats',d:()=>`<h2>Stats</h2><div class="prule"></div>${bar('GPA, Software Engineering','8.5 / 10',85)}${bar('English','IELTS 7.5',83,'b')}${bar('Games and maps released solo','3',100,1)}${bar('Degree','Bachelor, 2025',100)}`}]},
  {id:'skills',t:'Skills',s:'Five disciplines',items:[
@@ -500,7 +509,7 @@ const TABS=[
   {t:'Databases',m:'3',d:()=>`<h2>Databases</h2><div class="prule"></div>${tiles(['MySQL','Firebase','MongoDB'])}`},
   {t:'Engines',m:'3',d:()=>`<h2>Engines</h2><div class="prule"></div>${tiles(['Unity','Godot','Source Engine'])}`},
   {t:'Tools',m:'6',d:()=>`<h2>Tools</h2><div class="prule"></div>${tiles(['GitHub','Docker','Postman','Blender','GIMP','Audacity'])}`}]},
- {id:'expeditions',t:'Expeditions',s:'Work and projects',items:[
+ {id:'experience',t:'Experience',s:'Work and projects',items:[
   {sec:'Work Experience',t:'MGIF Studio',m:'2026–now',d:()=>studio()},
   ...PROJ.map((p,i)=>({...(i?{}:{sec:'Personal Projects'}),t:p.t,m:p.year,d:()=>preview(i)}))]},
  {id:'contact',t:'Contact',s:'Send word',items:[],page:()=>`<h2>Get in touch</h2><div class="prule"></div><div class="clist">${
@@ -570,7 +579,7 @@ addEventListener('keydown',e=>{
   else if(k==='Enter'&&!e.target.closest('.btn,.tab,.it,.gbtn,.back')){const it=TABS[tab].items[sel];if(!it)return;if(it.act?.href)screen.querySelectorAll('.it')[sel].click();else use(sel);e.preventDefault()}
   else if(/^[1-9]$/.test(k)&&+k<=TABS[tab].items.length)focus(+k-1);
 });
-const tabOf=h=>TABS.findIndex(t=>'#'+t.id===(h==='#character'||h==='#journal'?'#about':h==='#work'||h==='#projects'?'#expeditions':h));
+const tabOf=h=>TABS.findIndex(t=>'#'+t.id===(h==='#character'||h==='#journal'?'#about':h==='#work'||h==='#projects'||h==='#expeditions'?'#experience':h));
 addEventListener('hashchange',()=>{const n=tabOf(location.hash);if(n>-1)goTab(n)});
 
 const toast=document.getElementById('toast');let tt;
