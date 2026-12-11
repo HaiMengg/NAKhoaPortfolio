@@ -26,6 +26,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #motes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .app{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:18px max(4vw,16px) 14px;}
 .boot .app{visibility:hidden}
+.home .app{display:none}
+.title{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(30px,7vh,80px);padding:6vh 6vw 8vh;text-align:center;background:radial-gradient(ellipse 60% 55% at 50% 42%,#1a110c,#080504 60%,#030202);transition:opacity .45s}
+.title[hidden]{display:none}
+.title.out{opacity:0}
+.tname,.tb{-webkit-mask:var(--pm) 100% 50%/300% 150% no-repeat;mask:var(--pm) 100% 50%/300% 150% no-repeat;animation:pmIn 1.1s cubic-bezier(.3,.6,.3,1) both}
+.tname{display:flex;flex-direction:column;align-items:center}
+.tover{font:clamp(14px,1.1vw,19px) "IM Fell English SC",Georgia,serif;letter-spacing:.16em;color:#e6dfd0}
+.trule{align-self:stretch;height:1px;margin:10px 0 6px;background:linear-gradient(90deg,transparent,rgba(230,223,208,.7) 12%,rgba(230,223,208,.7) 88%,transparent)}
+.tname h1{margin:0;padding-top:.34em;font:clamp(30px,3.9vw,66px)/1.05 "IM Fell English SC",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:linear-gradient(180deg,#f1e6cb 15%,#d6c19a 60%,#9f8052 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.9))}
+.tmono{margin-top:.02em;font:clamp(84px,9.5vw,164px)/.92 "IM Fell English",Georgia,serif;letter-spacing:.04em;color:rgba(214,193,154,.06);-webkit-text-stroke:1.4px rgba(226,210,176,.82);-webkit-mask:linear-gradient(180deg,#000 50%,rgba(0,0,0,.25) 100%);mask:linear-gradient(180deg,#000 50%,rgba(0,0,0,.25) 100%)}
+.tport{margin-top:12px;font:clamp(12px,.9vw,15px) "IM Fell English SC",Georgia,serif;letter-spacing:.42em;padding-left:.42em;color:rgba(212,176,106,.85)}
+.tmenu{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tb{position:relative;display:block;width:min(230px,70vw);text-align:center;background:none;border:1px solid transparent;cursor:pointer;padding:6px 30px 7px;font:clamp(16px,1.25vw,20px)/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.05em;color:#dcd5c5;text-shadow:0 1px 6px #000;transition:background .2s,border-color .2s,color .2s;animation-delay:calc(var(--i)*90ms + 450ms)}
+.tb::before{content:"";position:absolute;left:10px;top:50%;width:18px;height:1px;background:rgba(226,210,176,.8);opacity:0;transition:opacity .2s}
+.tb::after{content:"";position:absolute;left:26px;top:50%;width:5px;height:5px;margin-top:-3px;transform:rotate(45deg);border:1px solid rgba(226,210,176,.9);opacity:0;transition:opacity .2s}
+.tb.on{color:#fff;background:rgba(17,14,12,.88);border-color:rgba(226,214,192,.45);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.6)}
+.tb.on::before,.tb.on::after{opacity:1}
+.tb:focus-visible{outline:none}
+.tver{position:absolute;right:3vw;bottom:3vh;font:12px "Crimson Pro",Georgia,serif;letter-spacing:.08em;color:rgba(220,213,197,.45)}
+@media(max-width:900px){.tname h1{white-space:normal;font-size:clamp(26px,7.6vw,44px)}.tmono{font-size:clamp(70px,22vw,120px)}}
 body:not(.boot) .app>.head{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) both}
 body:not(.boot) .app>.hr{animation:pmIn 1.1s cubic-bezier(.3,.6,.3,1) .2s both}
 body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
@@ -103,7 +123,7 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 .note{font:italic 15px "Crimson Pro",Georgia,serif;color:var(--dim)}
 .toast{position:fixed;z-index:6;left:50%;bottom:24px;transform:translate(-50%,0);opacity:0;animation:pmOut .3s both;padding:14px 46px 16px;background:var(--btn) center/100% 100% no-repeat;font:19px "IM Fell English",Georgia,serif;transition:.25s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;animation:pmIn .5s cubic-bezier(.3,.6,.3,1) both}
-#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 40% 60% at 20% 55%,rgba(6,4,3,.55),transparent 75%),radial-gradient(ellipse at 60% 55%,transparent 25%,rgba(6,4,3,.92) 100%),linear-gradient(90deg,rgba(8,5,4,.75),rgba(8,5,4,.4) 40%,rgba(8,5,4,.12) 62%),linear-gradient(180deg,rgba(8,5,4,.7),transparent 20%,transparent 82%,rgba(8,5,4,.7)),rgba(10,6,4,.2);opacity:0;transition:opacity 1.4s}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 40% 60% at 20% 55%,rgba(6,4,3,.45),transparent 75%),radial-gradient(ellipse at 60% 55%,transparent 45%,rgba(6,4,3,.55) 100%),linear-gradient(90deg,rgba(8,5,4,.6),rgba(8,5,4,.28) 40%,transparent 62%),linear-gradient(180deg,rgba(8,5,4,.5),transparent 16%,transparent 86%,rgba(8,5,4,.45));opacity:0;transition:opacity 1.4s}
 .painted #vig{opacity:1}
 
 /* type with character: small caps, gold initials, gold keywords, bright numerals */
@@ -259,7 +279,7 @@ button.game:hover .gopen i{transform:translateX(4px)}
 .gnav:focus-visible,.pshot:focus-visible,.dshot:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 @media(max-width:1100px){.dtop{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.gwin img{max-width:100vw}.gnav{top:auto;bottom:10px;transform:none}}
-@media(min-width:901px) and (max-height:840px){.pshot{aspect-ratio:3.2/1;max-height:18vh;margin-bottom:8px}.facts{margin:8px 0 10px;padding:8px 0}.pnav{margin-top:10px}.phook{margin-top:5px}.parr{width:36px;height:36px;font-size:20px}.pin .nameplate span{font-size:15px}}
+@media(min-width:901px) and (max-height:840px){.pshot{aspect-ratio:3.2/1;max-height:18vh;margin-bottom:8px}.facts{margin:8px 0 10px;padding:8px 0}.pnav{margin-top:10px}.phook{margin-top:5px}.gbtns{gap:2px 12px}.gbtn{min-height:40px;font-size:17px;padding:0 18px 4px 16px}.pin .pts{margin-bottom:6px}.pin .pts li{margin-bottom:4px}.glab{margin:10px 0 4px}.parr{width:36px;height:36px;font-size:20px}.pin .nameplate span{font-size:15px}}
 /* legibility: tight dark halo on all UI text */
 .app{text-shadow:0 1px 1px #000,0 0 6px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.5)}
 .tab.on,.tab.on *{text-shadow:none}
@@ -288,6 +308,7 @@ html{height:auto}
 <canvas id="bg"></canvas>
 <canvas id="rocks"></canvas>
 <div id="vig"></div>
+<section class="title" id="title" hidden aria-label="Main menu"><div class="tname"><h1>Nguyễn Anh Khoa</h1><span class="trule"></span><span class="tover">Software engineer - Game developer</span><span class="tport">Portfolio</span></div><nav class="tmenu" id="tmenu"></nav><span class="tver">© 2026</span></section>
 
 <div class="app">
 <header class="head">
@@ -450,7 +471,7 @@ const GAMES=[
   {t:'Block Craft: Village Build 3D',tag:'Voxel sandbox',p:`A creative ${K('voxel sandbox')} game where players explore an endless block world, build freely or from ${K('blueprints')}, raise ${K('pets')} and grow their own ${K('villages')}.`,why:`Inspired by ${K('Minecraft')}, but it pushes creative mode further, into something closer to a ${K('management and building sim')}: players don't just build freely, they grow and look after a whole village.`,links:GP('com.block.craft.village.build')},
   {t:'Wall Kick: Soccer Trick Shot',tag:'Physics puzzle',p:`A ${K('physics')} soccer puzzle game where players swipe to kick and bounce the ball off walls and moving obstacles into the goal, across ${K('50 levels')}.`,why:`Designed first and foremost to be a ${K('fun puzzle game')}: every level is a short challenge that rewards working out the right bounce.`,links:GP('com.wall.kick.soccer.trick.shot')},
   {t:'Dragon Adventure: Hatch Island',tag:'Dragon-raising',p:`A ${K('dragon-raising')} game where players hatch, train, evolve and ${K('breed')} dragons, expand their islands and lead their team in ${K('turn-based elemental battles')}.`,why:`Built around the pull of ${K('collecting and nurturing')}: hatching and raising dragons gives players something to care about, breeding lets them chase rarer combinations, and turn-based battles give that growing team a purpose. Expanding the island makes progress visible every session.`,links:GP('com.dragon.adventure.hatch.island')}];
-const studio=()=>`<h2>MGIF Studio</h2><div class="prule"></div><div class="facts"><div><span>Role</span><b>Unity Developer</b></div><div><span>Period</span><b>05/2026 – now</b></div></div><p>Building ${K('mobile games')} in ${K('Unity')} as part of the studio team.</p><p class="glab">Projects</p><div class="gbtns">${GAMES.map((g,i)=>`<button type="button" class="gbtn" data-game="${i}" style="--i:${i}">${g.t}<i>›</i></button>`).join('')}</div>`;
+const studio=()=>`<h2>MGIF Studio</h2><div class="prule"></div><div class="facts"><div><span>Role</span><b>Unity Developer</b></div><div><span>Period</span><b>05/2026 – now</b></div><div><span>Location</span><b>Binh Thanh District, Ho Chi Minh City</b></div></div><p>Building ${K('mobile games')} in ${K('Unity')} as part of the studio team.</p><p class="glab">Duties</p><ul class="pts"><li>Build a wide variety of ${K('gameplay mechanics')} and features in ${K('Unity')} and ${K('Godot')} with ${K('C#')}.</li><li>Research ${K('AI-driven systems')} in Unity and Godot, as well as ${K('reverse engineering')} with the help of AI.</li><li>Help build ${K('multiplayer pipelines')} for ${K('midcore games')}.</li></ul><p class="glab">Projects</p><div class="gbtns">${GAMES.map((g,i)=>`<button type="button" class="gbtn" data-game="${i}" style="--i:${i}">${g.t}<i>›</i></button>`).join('')}</div>`;
 const gamePage=i=>{const g=GAMES[i];return`<button type="button" class="back" data-back><i>‹</i>MGIF Studio</button><h2>${g.t}</h2><div class="prule"></div><p class="lead">${g.p}</p>${g.why?`<p class="glab">Design intent</p><p>${g.why}</p>`:''}${g.links.length?`<div class="acts">${g.links.map(([u,l])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}`};
 /* personal projects: a preview card per project, a full dossier on demand */
 const PROJ=[
@@ -568,6 +589,7 @@ const openPin=(html,focusSel)=>{const pin=document.getElementById('pin');pin.inn
 addEventListener('keydown',e=>{
   if(!gz.hidden){if(e.key==='Escape')closeGallery();else if(e.key==='ArrowLeft')gStep(-1);else if(e.key==='ArrowRight')gStep(1);e.preventDefault();return}
   if(!dz.hidden){if(e.key==='Escape'){closeDossier();e.preventDefault()}return}
+  if(inTitle){if(!e.ctrlKey&&!e.metaKey&&!e.altKey)titleKey(e);return}
   if(!ready||e.ctrlKey||e.metaKey||e.altKey||busy)return;const k=e.key,K=k.toUpperCase();
   if(K==='Q'||k==='PageUp'){goTab(tab-1);return}
   if(K==='E'||k==='PageDown'){goTab(tab+1);return}
@@ -580,17 +602,30 @@ addEventListener('keydown',e=>{
   else if(/^[1-9]$/.test(k)&&+k<=TABS[tab].items.length)focus(+k-1);
 });
 const tabOf=h=>TABS.findIndex(t=>'#'+t.id===(h==='#character'||h==='#journal'?'#about':h==='#work'||h==='#projects'||h==='#expeditions'?'#experience':h));
-addEventListener('hashchange',()=>{const n=tabOf(location.hash);if(n>-1)goTab(n)});
+addEventListener('hashchange',()=>{const n=tabOf(location.hash);if(n<0)return;if(inTitle)enterTab(n);else goTab(n)});
 
 const toast=document.getElementById('toast');let tt;
 const show=m=>{toast.textContent=m;toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)};
 const copy=v=>{try{navigator.clipboard.writeText(v).then(()=>show('Copied '+v),()=>show('Copy blocked here: '+v))}catch(_){show('Copy blocked here: '+v)}};
 
 /* opening: the backdrop paints itself, then the menu brushes in; a click or key finishes it at once */
-const startTab=Math.max(0,tabOf(location.hash));
-const start=()=>{if(ready)return;ready=true;body.classList.remove('boot');tab=startTab;render()};
-if(still){paintBg(false);start()}
-else{paintBg(true,()=>setTimeout(start,250));const skip=()=>{if(painting)painting.finish()};addEventListener('pointerdown',skip,{once:true});addEventListener('keydown',skip,{once:true})}
+const startTab=Math.max(0,tabOf(location.hash)),fresh=tabOf(location.hash)<0;
+/* main menu: shown once, on a fresh visit; picking an entry opens the tabs for good */
+const title=document.getElementById('title'),tmenu=document.getElementById('tmenu');let inTitle=false,tsel=0;
+tmenu.innerHTML=TABS.map((t,i)=>`<button type="button" class="tb" data-t="${i}" style="--i:${i}">${t.t}</button>`).join('');
+const tFocus=i=>{tsel=(i+TABS.length)%TABS.length;tmenu.querySelectorAll('.tb').forEach((b,j)=>b.classList.toggle('on',j===tsel))};
+const enterTab=n=>{if(!inTitle)return;inTitle=false;title.classList.add('out');
+  tab=n;sel=memo[tab]??0;try{history.replaceState(null,'','#'+TABS[n].id)}catch(_){}
+  setTimeout(()=>{title.hidden=true;body.classList.remove('home');paint()},still?0:450)};
+tmenu.addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)enterTab(+b.dataset.t)});
+tmenu.addEventListener('mouseover',e=>{const b=e.target.closest('.tb');if(b)tFocus(+b.dataset.t)});
+const titleKey=e=>{const k=e.key;if(k==='ArrowDown'||k==='s'||k==='S'){tFocus(tsel+1);e.preventDefault()}else if(k==='ArrowUp'||k==='w'||k==='W'){tFocus(tsel-1);e.preventDefault()}else if(k==='Enter'||k===' '){enterTab(tsel);e.preventDefault()}else if(/^[1-9]$/.test(k)&&+k<=TABS.length)enterTab(+k-1)};
+const start=()=>{if(ready)return;ready=true;body.classList.remove('boot');render()};
+/* the sword field paints itself only once the visitor leaves the main menu (or straight away on a direct link) */
+const paint=()=>{if(still){paintBg(false);start();return}
+  paintBg(true,()=>setTimeout(start,250));const skip=()=>{if(painting)painting.finish()};addEventListener('pointerdown',skip,{once:true});addEventListener('keydown',skip,{once:true})};
+if(fresh){inTitle=true;body.classList.add('home');title.hidden=false;tFocus(0);tmenu.querySelector('.tb').focus({preventScroll:true})}
+else{tab=startTab;paint()}
 document.fonts?.ready.then(placeLine);
 
 /* a few drifting petals; the loop sleeps when the tab is hidden */
@@ -610,8 +645,14 @@ const embers=()=>{if(E.length!==140||Math.abs(E.W-W)>200){E=Array.from({length:1
     if(e.y<-10||e.x<-10||e.x>W+10){Object.assign(e,ember(false));continue}
     const o=e.a*ef*(.7+.3*Math.sin(e.ph*2))*Math.min(1,(e.y0-e.y)/40,e.y/(H*.08));if(o<=0)continue;
     const g=glow[e.c],d=e.r*11;cx.globalAlpha=o*.6;cx.drawImage(g,e.x-d/2,e.y-d/2,d,d)}cx.globalAlpha=1};
+let TP=[],tf=0;const pglow={};const PRED=['#c8323f','#9e1a2b','#e2525c'],PPALE=['#f2ede2','#d8d1c3','#fffaf0'];
+for(const c of[...PRED,...PPALE]){const g=document.createElement('canvas');g.width=g.height=48;const x=g.getContext('2d'),r=x.createRadialGradient(24,24,0,24,24,24);r.addColorStop(0,c);r.addColorStop(.25,c+'99');r.addColorStop(1,c+'00');x.fillStyle=r;x.fillRect(0,0,48,48);pglow[c]=g}
+const tp=init=>{const x=Math.random()*W,l=x/W,c=l<.42?PRED:l>.58?PPALE:(Math.random()<.5?PRED:PPALE);return{x,y:init?Math.random()*H:-12,s:2.6+Math.random()*4.2,vx:-.15+Math.random()*.3,vy:.18+Math.random()*.4,w:Math.random()*6.28,a:Math.random()*6.28,c:c[Math.floor(Math.random()*3)],o:.45+Math.random()*.5}};
+const titlePetals=()=>{const on=body.classList.contains('home');tf=on?Math.min(1,tf+.03):Math.max(0,tf-.03);if(!tf){TP.length=0;return}
+  if(!TP.length)TP=Array.from({length:Math.round(Math.min(90,W/16))},()=>tp(true));
+  for(const p of TP){p.w+=.02;p.x+=p.vx+Math.sin(p.w)*.35;p.y+=p.vy;p.a+=.015;if(p.y>H+12||p.x<-20||p.x>W+20)Object.assign(p,tp(false));const o=p.o*tf*(.65+.35*Math.sin(p.w*2)),g=pglow[p.c],d=p.s*7;cx.globalAlpha=o*.5;cx.drawImage(g,p.x-d/2,p.y-d/2,d,d);petal(p,o)}cx.globalAlpha=1};
 const tick=()=>{
-  if(!document.hidden){cx.clearRect(0,0,W,H);embers();
+  if(!document.hidden){cx.clearRect(0,0,W,H);embers();titlePetals();
   for(const p of P){p.w+=.015;p.x+=p.vx+Math.sin(p.w)*.3;p.y+=p.vy;p.a+=.01;if(p.y<-20||p.x<-20||p.x>W+20)Object.assign(p,make(false));petal(p,p.o*(.6+.4*Math.sin(p.w*3)))}
   for(const b of B){b.x+=b.vx;b.y+=b.vy;b.vx*=.95;b.vy=b.vy*.95+.06;b.a+=.08;b.w+=.1;b.l--;petal(b,Math.min(1,b.l/30))}
   B=B.filter(b=>b.l>0)}
