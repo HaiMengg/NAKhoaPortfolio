@@ -54,7 +54,7 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 .ttl{position:relative;isolation:isolate;display:inline-block;padding:14px 64px 16px 22px;margin:0 0 12px -10px}
 .ttl::before{background-image:var(--st2)}
 .me b{display:block;font:clamp(21px,1.8vw,26px)/1.1 "IM Fell English SC",Georgia,serif;font-weight:400}
-.me span{font:italic 18px "IM Fell English",Georgia,serif;color:var(--dim)}
+.me>span{font:italic 18px "IM Fell English",Georgia,serif;color:var(--dim)}
 .where{text-align:right;font:italic 16px "IM Fell English",Georgia,serif;color:var(--dim)}
 .tabs{position:relative;display:flex;align-items:center;gap:0;isolation:isolate}
 .tab{position:relative;z-index:1;font:clamp(21px,1.8vw,26px) "IM Fell English",Georgia,serif;color:var(--dim);padding:12px clamp(14px,1.5vw,24px) 14px;min-height:52px;transition:color .3s;text-shadow:0 1px 8px #000}
@@ -128,7 +128,7 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 
 /* type with character: small caps, gold initials, gold keywords, bright numerals */
 .me b{letter-spacing:.04em;white-space:nowrap}
-.me span{font-size:17px;line-height:1.3;display:block}
+.me>span{font-size:17px;line-height:1.3;display:block}
 .where{line-height:1.3;max-width:15em}
 .head>.tabs{justify-self:center}
 
@@ -334,17 +334,21 @@ html{height:auto}
 .hl.set::before{content:"";position:absolute;inset:16% -4%;background:var(--hl) center/100% 100% no-repeat;opacity:var(--g,0);transform:translateX(var(--gx,0px)) scaleY(.55);pointer-events:none}
 .hl.set::after{transform:translateX(var(--ux,0px)) scaleX(var(--us,1))}
 .screen{position:relative;z-index:2}
+/* IM Fell has no Vietnamese ễ: build it from its own ê with its own tilde stacked above the circumflex */
+.vi{position:relative;display:inline-block}
+.vi i{position:absolute;left:-.2em;right:-.2em;top:-.5em;font-size:.8em;font-style:normal;line-height:1;text-align:center}
+.tname .vi i{top:-.74em;color:#f1e6cb}
 </style>
 </head>
 <body class="boot">
 <canvas id="bg"></canvas>
 <canvas id="rocks"></canvas>
 <div id="vig"></div>
-<section class="title" id="title" hidden aria-label="Main menu"><div class="tname"><h1>Nguyễn Anh Khoa</h1><span class="trule"></span><span class="tover">Software engineer - Game developer</span><span class="tport">Portfolio</span></div><nav class="tmenu" id="tmenu"></nav><span class="tver">© 2026</span></section>
+<section class="title" id="title" hidden aria-label="Main menu"><div class="tname"><h1 aria-label="Nguyễn Anh Khoa"><span aria-hidden="true">Nguy<span class="vi">ê<i>~</i></span>n Anh Khoa</span></h1><span class="trule"></span><span class="tover">Software engineer - Game developer</span><span class="tport">Portfolio</span></div><nav class="tmenu" id="tmenu"></nav><span class="tver">© 2026</span></section>
 
 <div class="app">
 <header class="head">
-<div class="me"><b>Nguyễn Anh Khoa</b><span>Software engineer and game developer</span></div>
+<div class="me"><b aria-label="Nguyễn Anh Khoa"><span aria-hidden="true">Nguy<span class="vi">ê<i>~</i></span>n Anh Khoa</span></b><span>Software engineer and game developer</span></div>
 <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 
 </header>
