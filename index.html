@@ -18,7 +18,7 @@
 :root{color-scheme:dark;--ink:#f4eddb;--dim:#d0d3db;--red:#b2243a;--gold:#d4b06a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#e9e2d0;color:var(--ink);font:18px/1.55 "Crimson Pro",Georgia,serif;overflow:hidden}
+body{margin:0;background:#e9e2d0;color:var(--ink);font:20px/1.55 "Crimson Pro",Georgia,serif;overflow:hidden}
 a{color:var(--ink)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:1px dashed var(--ink);outline-offset:6px}
@@ -32,19 +32,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .title.out{opacity:0}
 .tname,.tb{-webkit-mask:var(--pm) 100% 50%/300% 150% no-repeat;mask:var(--pm) 100% 50%/300% 150% no-repeat;animation:pmIn 1.1s cubic-bezier(.3,.6,.3,1) both}
 .tname{display:flex;flex-direction:column;align-items:center}
-.tover{font:clamp(14px,1.1vw,19px) "IM Fell English SC",Georgia,serif;letter-spacing:.16em;color:#e6dfd0}
+.tover{font:clamp(17px,1.35vw,22px) "IM Fell English SC",Georgia,serif;letter-spacing:.16em;color:#e6dfd0}
 .trule{align-self:stretch;height:1px;margin:10px 0 6px;background:linear-gradient(90deg,transparent,rgba(230,223,208,.7) 12%,rgba(230,223,208,.7) 88%,transparent)}
 .tname h1{margin:0;padding-top:.34em;font:clamp(30px,3.9vw,66px)/1.05 "IM Fell English SC",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:linear-gradient(180deg,#f1e6cb 15%,#d6c19a 60%,#9f8052 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.9))}
 .tmono{margin-top:.02em;font:clamp(84px,9.5vw,164px)/.92 "IM Fell English",Georgia,serif;letter-spacing:.04em;color:rgba(214,193,154,.06);-webkit-text-stroke:1.4px rgba(226,210,176,.82);-webkit-mask:linear-gradient(180deg,#000 50%,rgba(0,0,0,.25) 100%);mask:linear-gradient(180deg,#000 50%,rgba(0,0,0,.25) 100%)}
-.tport{margin-top:12px;font:clamp(12px,.9vw,15px) "IM Fell English SC",Georgia,serif;letter-spacing:.42em;padding-left:.42em;color:rgba(212,176,106,.85)}
+.tport{margin-top:12px;font:clamp(15px,1.1vw,18px) "IM Fell English SC",Georgia,serif;letter-spacing:.42em;padding-left:.42em;color:rgba(212,176,106,.85)}
 .tmenu{display:flex;flex-direction:column;align-items:center;gap:2px}
-.tb{position:relative;display:block;width:min(230px,70vw);text-align:center;background:none;border:1px solid transparent;cursor:pointer;padding:6px 30px 7px;font:clamp(16px,1.25vw,20px)/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.05em;color:#dcd5c5;text-shadow:0 1px 6px #000;transition:background .2s,border-color .2s,color .2s;animation-delay:calc(var(--i)*90ms + 450ms)}
+.tb{position:relative;display:block;width:min(230px,70vw);text-align:center;background:none;border:1px solid transparent;cursor:pointer;padding:6px 30px 7px;font:clamp(20px,1.55vw,25px)/1.2 "IM Fell English SC",Georgia,serif;letter-spacing:.05em;color:#dcd5c5;text-shadow:0 1px 6px #000;transition:background .2s,border-color .2s,color .2s;animation-delay:calc(var(--i)*90ms + 450ms)}
 .tb::before{content:"";position:absolute;left:10px;top:50%;width:18px;height:1px;background:rgba(226,210,176,.8);opacity:0;transition:opacity .2s}
 .tb::after{content:"";position:absolute;left:26px;top:50%;width:5px;height:5px;margin-top:-3px;transform:rotate(45deg);border:1px solid rgba(226,210,176,.9);opacity:0;transition:opacity .2s}
 .tb.on{color:#fff;background:rgba(17,14,12,.88);border-color:rgba(226,214,192,.45);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.6)}
 .tb.on::before,.tb.on::after{opacity:1}
 .tb:focus-visible{outline:none}
-.tver{position:absolute;right:3vw;bottom:3vh;font:12px "Crimson Pro",Georgia,serif;letter-spacing:.08em;color:rgba(220,213,197,.45)}
+.tver{position:absolute;right:3vw;bottom:3vh;font:15px "Crimson Pro",Georgia,serif;letter-spacing:.08em;color:rgba(220,213,197,.45)}
 @media(max-width:900px){.tname h1{white-space:normal;font-size:clamp(26px,7.6vw,44px)}.tmono{font-size:clamp(70px,22vw,120px)}}
 body:not(.boot) .app>.head{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) both}
 body:not(.boot) .app>.hr{animation:pmIn 1.1s cubic-bezier(.3,.6,.3,1) .2s both}
@@ -54,7 +54,7 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 .ttl{position:relative;isolation:isolate;display:inline-block;padding:14px 64px 16px 22px;margin:0 0 12px -10px}
 .ttl::before{background-image:var(--st2)}
 .me b{display:block;font:clamp(21px,1.8vw,26px)/1.1 "IM Fell English SC",Georgia,serif;font-weight:400}
-.me span{font:italic 16px "IM Fell English",Georgia,serif;color:var(--dim)}
+.me span{font:italic 18px "IM Fell English",Georgia,serif;color:var(--dim)}
 .where{text-align:right;font:italic 16px "IM Fell English",Georgia,serif;color:var(--dim)}
 .tabs{position:relative;display:flex;align-items:center;gap:0;isolation:isolate}
 .tab{position:relative;z-index:1;font:clamp(21px,1.8vw,26px) "IM Fell English",Georgia,serif;color:var(--dim);padding:12px clamp(14px,1.5vw,24px) 14px;min-height:52px;transition:color .3s;text-shadow:0 1px 8px #000}
@@ -65,8 +65,8 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 .hl{position:absolute;z-index:0;top:2px;bottom:0;left:0;width:0;background:var(--hl) center/100% 100% no-repeat;transform:rotate(-1.4deg);pointer-events:none;animation:pmIn .5s cubic-bezier(.3,.6,.3,1) both}
 .hl.off{animation:pmOut .22s cubic-bezier(.6,0,.8,.5) both}
 .hl::after{content:"";position:absolute;left:6%;right:12%;bottom:0;height:10px;background:var(--rd0) center/100% 100% no-repeat;opacity:.95}
-.tabs>.key{width:56px;height:38px;margin:0 10px;font-size:16px}
-.key{flex:none;width:40px;height:40px;display:inline-grid;place-items:center;background:var(--ring) center/100% 100% no-repeat;font:17px "IM Fell English",Georgia,serif;font-style:normal;color:var(--ink);text-shadow:none}
+.tabs>.key{width:56px;height:38px;margin:0 10px;font-size:18px}
+.key{flex:none;width:40px;height:40px;display:inline-grid;place-items:center;background:var(--ring) center/100% 100% no-repeat;font:18px "IM Fell English",Georgia,serif;font-style:normal;color:var(--ink);text-shadow:none}
 .tabs>.key{cursor:pointer}
 .hr{height:16px;margin:6px 0 0;background:var(--rule) center/100% 100% no-repeat;opacity:.55}
 .screen{display:grid;grid-template-columns:minmax(300px,34%) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:0;padding:12px 0}
@@ -86,7 +86,7 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 .in::before{content:"";position:absolute;inset:16% -4% -18% 4%;z-index:-2;background:var(--rd) center/100% 100% no-repeat;opacity:0;transform:translateX(-14px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
 .it.on .in::before{opacity:1;transform:none}
 .it .t{flex:1;font:clamp(22px,1.9vw,27px)/1.15 "IM Fell English",Georgia,serif;text-shadow:0 1px 6px #000}
-.it .m{font:italic 15px "IM Fell English",Georgia,serif;color:var(--dim);white-space:nowrap}
+.it .m{font:italic 17px "IM Fell English",Georgia,serif;color:var(--dim);white-space:nowrap}
 .it.on .key{background:var(--blot) center/78% 78% no-repeat,var(--ring) center/100% 100% no-repeat;color:#fff}
 .out .in,.out .ttl{animation:pmOut .3s cubic-bezier(.6,0,.8,.5) both;animation-delay:calc(var(--i,0)*30ms)}
 .out .slab{animation:pmOut .35s cubic-bezier(.6,0,.8,.5) both}
@@ -94,13 +94,13 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 .pin{overflow:auto;padding:clamp(28px,3.6vw,48px) 10% clamp(26px,3.4vw,44px) 8%;scrollbar-width:thin;animation:pmIn .6s cubic-bezier(.3,.6,.3,1) both}
 .pin h2{margin:0;font:clamp(30px,3vw,42px)/1.08 "IM Fell English",Georgia,serif;font-weight:400;text-wrap:balance}
 .prule{height:16px;width:72%;margin:8px 0 14px -6px;background:var(--rule) left/100% 100% no-repeat;opacity:.8}
-.meta{font:italic 19px "IM Fell English",Georgia,serif;color:var(--dim);margin:0 0 10px}
+.meta{font:italic 20px "IM Fell English",Georgia,serif;color:var(--dim);margin:0 0 10px}
 .pin p{margin:0 0 12px;max-width:64ch}
 .quote{font:italic clamp(22px,2vw,26px)/1.32 "IM Fell English",Georgia,serif}
 .muted,.made{color:var(--dim);font-style:italic}
 .made{margin:4px 0 16px}
 .stat{margin-bottom:14px}
-.stat .k{display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:17px}
+.stat .k{display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:19px}
 .stat .k b{font:20px "IM Fell English",Georgia,serif;font-weight:400;color:var(--ink);white-space:nowrap}
 .bar{height:15px;width:var(--w);margin-top:2px;background:var(--barc) left/100% 100% no-repeat;animation:pmIn 1.1s cubic-bezier(.3,.6,.3,1) .3s both}
 .bar.red{background-image:var(--barr)}
@@ -109,13 +109,13 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 .tile{position:relative;padding:12px 24px 14px 18px;isolation:isolate;animation:pmIn .55s cubic-bezier(.3,.6,.3,1) both;animation-delay:calc(var(--i)*60ms + 250ms)}
 .tile::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--st) center/100% 100% no-repeat}
 .tile b{display:block;font:22px/1.15 "IM Fell English",Georgia,serif;font-weight:400}
-.tile span{display:block;font:italic 14.5px/1.3 "Crimson Pro",Georgia,serif;color:var(--dim);margin-top:2px}
+.tile span{display:block;font:italic 17px/1.3 "Crimson Pro",Georgia,serif;color:var(--dim);margin-top:2px}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
 .big{font:clamp(24px,2.4vw,32px) "IM Fell English",Georgia,serif;overflow-wrap:anywhere;margin:4px 0 14px}
 .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 40px 4px 26px;color:var(--ink);text-decoration:none;font:21px "IM Fell English",Georgia,serif;background:var(--btn) center/100% 100% no-repeat;transition:transform .2s,color .2s}
 .btn:hover{transform:translateX(4px);color:#fff;background-image:var(--btnr)}
-.btn .key{width:32px;height:32px;font-size:13px}
+.btn .key{width:32px;height:32px;font-size:15px}
 .foot{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:8px clamp(16px,2vw,30px) 10px;margin-top:4px}
 .hints{display:flex;flex-wrap:wrap;gap:6px 26px}
 .hints span{display:flex;align-items:center;gap:10px;font:19px "IM Fell English",Georgia,serif;color:var(--dim)}
@@ -128,7 +128,7 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 
 /* type with character: small caps, gold initials, gold keywords, bright numerals */
 .me b{letter-spacing:.04em;white-space:nowrap}
-.me span{font-size:15px;line-height:1.3;display:block}
+.me span{font-size:17px;line-height:1.3;display:block}
 .where{line-height:1.3;max-width:15em}
 .head>.tabs{justify-self:center}
 
@@ -147,7 +147,7 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 .pin p.lead::first-letter{float:left;font:3.4em/.78 "IM Fell English",Georgia,serif;color:var(--gold);margin:.08em .1em 0 0}
 .quote::before{content:"\201C";float:left;font:3em/.7 "IM Fell English",Georgia,serif;color:var(--gold);margin:.12em .12em 0 -.05em}
 .made b{color:var(--gold);font-weight:400;font-style:normal}
-.stat .k{font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.05em}
+.stat .k{font:18px "IM Fell English SC",Georgia,serif;letter-spacing:.05em}
 .stat .k b{font-size:23px;color:#fff}
 .tile b{font-family:"IM Fell English SC",Georgia,serif;letter-spacing:.03em}
 .tile b::first-letter{color:var(--gold)}
@@ -161,21 +161,21 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 .acts{display:flex;flex-wrap:wrap;gap:8px 14px}
 .tab{white-space:nowrap;font-size:clamp(17px,1.5vw,26px)}
 .pin p.lead{display:flow-root}
-.sec{display:flex;align-items:center;gap:12px;margin:14px 0 4px 6px;font:15px "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--gold)}
+.sec{display:flex;align-items:center;gap:12px;margin:14px 0 4px 6px;font:18px "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--gold)}
 .sec::after{content:"";flex:1;height:8px;max-width:180px;background:var(--rule) center/100% 100% no-repeat;opacity:.6}
 .list [role=listbox]>.sec:first-child{margin-top:4px}
 @media(min-width:901px) and (max-height:840px){
 .in{padding:8px 40px 10px 20px}
-.it .t{font-size:clamp(19px,1.6vw,23px)}
+.it .t{font-size:clamp(21px,1.7vw,25px)}
 .list h1{font-size:clamp(34px,3.6vw,48px)}
 .ttl{padding:10px 56px 12px 20px;margin-bottom:6px}
 .sec{margin:8px 0 2px 6px}
-.it .key{width:34px;height:34px;font-size:15px}
+.it .key{width:34px;height:34px;font-size:17px}
 }
 .clist{display:grid;gap:4px;margin-top:6px}
 .crow{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;align-items:center;gap:6px 20px;padding:12px 0 14px;position:relative;animation:pmIn .6s cubic-bezier(.3,.6,.3,1) both;animation-delay:calc(var(--i)*80ms + 200ms)}
 .crow+.crow::before{content:"";position:absolute;left:0;right:20%;top:0;height:8px;background:var(--rule) center/100% 100% no-repeat;opacity:.35}
-.cl{font:17px "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--gold)}
+.cl{font:19px "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--gold)}
 .cv{font:clamp(18px,1.6vw,26px) "IM Fell English",Georgia,serif;color:#fff;white-space:nowrap}
 .ca{display:flex;gap:10px}
 .ca{justify-content:flex-end;min-width:12.5em}
@@ -187,41 +187,41 @@ body:not(.boot) .app>.foot{animation:pmIn .9s cubic-bezier(.3,.6,.3,1) .4s both}
 .game{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 4px 4px 0;animation:pmIn .6s cubic-bezier(.3,.6,.3,1) both;animation-delay:calc(var(--i)*90ms + 200ms)}
 .game::before{content:"";position:absolute;left:0;right:8%;top:0;height:10px;background:var(--rd0) center/100% 100% no-repeat;opacity:.8}
 .game h3{margin:0;font:clamp(20px,1.7vw,25px)/1.15 "IM Fell English SC",Georgia,serif;font-weight:400;letter-spacing:.03em;color:#fff}
-.gtag{font:italic 15px "IM Fell English",Georgia,serif;color:var(--dim)}
-.game p{margin:0;font-size:16.5px;line-height:1.45;flex:1}
+.gtag{font:italic 17px "IM Fell English",Georgia,serif;color:var(--dim)}
+.game p{margin:0;font-size:18.5px;line-height:1.45;flex:1}
 .game .ca{justify-content:flex-start;min-width:0;flex-wrap:wrap;margin-top:6px}
 .game .ca{gap:4px 8px}
 .game .ca .btn{padding:0 12px 3px;min-height:38px;font-size:16.5px}
-.game p{font-size:clamp(15px,1.1vw,16.5px)}
+.game p{font-size:clamp(15px,1.1vw,18.5px)}
 @media(max-width:900px){.games{grid-auto-columns:78%}}
 button.game{font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer;border-radius:2px;transition:transform .2s}
 button.game::after{content:"";position:absolute;inset:-6px -10px -8px -14px;z-index:-1;background:var(--st0) center/100% 100% no-repeat;opacity:0;transition:opacity .25s}
 button.game:hover,button.game:focus-visible{transform:translateY(-3px)}
 button.game:hover::after,button.game:focus-visible::after{opacity:.9}
 .game{isolation:isolate}
-.gopen{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:var(--gold)}
+.gopen{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:18px "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:var(--gold)}
 .gopen i{font-style:normal;transition:transform .2s}
 button.game:hover .gopen i{transform:translateX(4px)}
-.back{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:4px 0;background:none;border:0;cursor:pointer;font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:var(--gold)}
+.back{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:4px 0;background:none;border:0;cursor:pointer;font:18px "IM Fell English SC",Georgia,serif;letter-spacing:.06em;color:var(--gold)}
 .back i{font-style:normal;font-size:20px;transition:transform .2s}
 .back:hover i{transform:translateX(-4px)}
 .back:focus,.gbtn:focus{outline:none}
 .gbtn:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
 .back:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
-.glab{margin:16px 0 6px;font:15px "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--gold)}
+.glab{margin:16px 0 6px;font:18px "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--gold)}
 .gbtns{display:flex;flex-wrap:wrap;gap:10px 16px}
-.gbtn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px 4px 22px;border:0;cursor:pointer;color:#fff;font:20px "IM Fell English SC",Georgia,serif;letter-spacing:.04em;background:var(--rd0) 50% 86%/100% 30% no-repeat;transition:transform .2s}
+.gbtn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px 4px 22px;border:0;cursor:pointer;color:#fff;font:21px "IM Fell English SC",Georgia,serif;letter-spacing:.04em;background:var(--rd0) 50% 86%/100% 30% no-repeat;transition:transform .2s}
 .gbtn i{font-style:normal;color:var(--gold);transition:transform .2s}
 .gbtn:hover{transform:translateY(-2px);background:var(--btnr) center/100% 100% no-repeat}
 .gbtn:hover i{transform:translateX(4px);color:#fff}
-.plabel{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:14px "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--dim)}
+.plabel{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:17px "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--dim)}
 .plabel b{font-weight:400;color:#0c0e0f;background:var(--hl) center/100% 100% no-repeat;padding:2px 14px 4px;text-shadow:none;letter-spacing:.1em}
-.nameplate span{display:block;font:italic 17px "IM Fell English",Georgia,serif;color:var(--gold);margin-bottom:2px}
+.nameplate span{display:block;font:italic 19px "IM Fell English",Georgia,serif;color:var(--gold);margin-bottom:2px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px;margin:14px 0 16px;padding:12px 0;position:relative}
 .facts::before,.facts::after{content:"";position:absolute;left:0;right:12%;height:8px;background:var(--rule) center/100% 100% no-repeat;opacity:.3}
 .facts::before{top:-2px}.facts::after{bottom:-2px}
-.facts span{display:block;font:13px "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--gold)}
-.facts b{font:18px/1.25 "IM Fell English",Georgia,serif;font-weight:400;color:#fff}
+.facts span{display:block;font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--gold)}
+.facts b{font:20px/1.25 "IM Fell English",Georgia,serif;font-weight:400;color:#fff}
 .pacts{display:flex;flex-wrap:wrap;gap:10px 14px}
 .btn.more{border:0;cursor:pointer;color:#0c0e0f;text-shadow:none;background:var(--hl) center/100% 100% no-repeat}
 .btn.more:hover{color:#fff;background-image:var(--btnr)}
@@ -229,38 +229,33 @@ button.game:hover .gopen i{transform:translateX(4px)}
 .parr{width:42px;height:42px;display:grid;place-items:center;border:0;cursor:pointer;background:var(--ring) center/100% 100% no-repeat;color:var(--ink);font:24px/1 "IM Fell English",Georgia,serif;padding:0 0 4px;transition:transform .2s}
 .parr:hover:not(:disabled){transform:scale(1.08);color:var(--gold)}
 .parr:disabled{opacity:.3;cursor:default}
-.pcount{font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:var(--dim)}
+.pcount{font:18px "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:var(--dim)}
 .pdots{display:flex;gap:7px}
 .pdots i{width:9px;height:9px;border-radius:50%;background:rgba(239,231,210,.25)}
 .pdots i.on{background:var(--gold);box-shadow:0 0 8px rgba(212,176,106,.8)}
-.dossier{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:4vh 4vw;background:rgba(6,4,3,.74);opacity:0;transition:opacity .22s}
-.dossier.show{opacity:1}.dossier.out{opacity:0}
-.dossier[hidden]{display:none}
 .dwin{position:relative;width:min(940px,100%);max-height:92vh;overflow:auto;padding:clamp(28px,4vw,52px) clamp(26px,5vw,64px) clamp(26px,3.5vw,44px);background:var(--slab) center/100% 100% no-repeat;filter:drop-shadow(0 24px 50px #000a);scrollbar-width:thin;text-shadow:0 1px 1px #000,0 0 6px rgba(0,0,0,.85);-webkit-mask:var(--pm) 100% 50%/300% 150% no-repeat;mask:var(--pm) 100% 50%/300% 150% no-repeat}
-.dossier.show .dwin{animation:pmIn .55s cubic-bezier(.3,.6,.3,1) both}
-.dossier.out .dwin{animation:pmOut .26s cubic-bezier(.6,0,.8,.5) both}
-.dwin header span{font:14px "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--gold)}
+.dwin header span{font:17px "IM Fell English SC",Georgia,serif;letter-spacing:.14em;color:var(--gold)}
 .dwin h2{margin:0;font:clamp(30px,3vw,42px)/1.08 "IM Fell English SC",Georgia,serif;letter-spacing:.035em;font-weight:400}
 .dwin h2::first-letter{font-family:"IM Fell English",Georgia,serif;font-style:italic;color:var(--gold);font-size:1.28em}
 .dclose{position:absolute;top:18px;right:22px;width:44px;height:44px;display:grid;place-items:center;border:0;cursor:pointer;background:var(--ring) center/100% 100% no-repeat;color:var(--ink);font:28px/1 Georgia,serif;padding:0 0 3px}
 .dclose:focus,.parr:focus,.btn.more:focus{outline:none}
 .dclose:focus-visible,.parr:focus-visible,.btn.more:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
-.pshort{font-size:clamp(18px,1.4vw,20px);margin:4px 0 0}
-.phook{margin:8px 0 0;font:italic clamp(16px,1.2vw,18px)/1.45 "Crimson Pro",Georgia,serif;color:#d9d2c2}
-.phook span{display:block;margin-bottom:1px;font:13px "IM Fell English SC",Georgia,serif;font-style:normal;letter-spacing:.14em;color:var(--gold)}
+.pshort{font-size:clamp(20px,1.5vw,22px);margin:4px 0 0}
+.phook{margin:8px 0 0;font:italic clamp(18px,1.35vw,20px)/1.45 "Crimson Pro",Georgia,serif;color:#d9d2c2}
+.phook span{display:block;margin-bottom:1px;font:16px "IM Fell English SC",Georgia,serif;font-style:normal;letter-spacing:.14em;color:var(--gold)}
 .dclose:hover{color:var(--gold)}
-.dsec h4{margin:16px 0 6px;font:15px "IM Fell English SC",Georgia,serif;font-weight:400;letter-spacing:.14em;color:var(--gold)}
+.dsec h4{margin:16px 0 6px;font:18px "IM Fell English SC",Georgia,serif;font-weight:400;letter-spacing:.14em;color:var(--gold)}
 .dsec p{margin:0}
 .dcols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px 34px}
 .chips{display:flex;flex-wrap:wrap;gap:8px 10px}
-.chips span{padding:4px 14px 7px;font:17px "IM Fell English",Georgia,serif;color:#fff;background:var(--rd0) 50% 90%/100% 34% no-repeat}
+.chips span{padding:4px 14px 7px;font:19px "IM Fell English",Georgia,serif;color:#fff;background:var(--rd0) 50% 90%/100% 34% no-repeat}
 .dwin footer{margin-top:18px}
 @media(max-width:700px){.dcols{grid-template-columns:minmax(0,1fr)}}
 .pshot,.dshot{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;-webkit-mask:var(--slab) center/100% 100% no-repeat;mask:var(--slab) center/100% 100% no-repeat}
 .pshot{aspect-ratio:2.4/1;max-height:min(26vh,230px);margin:0 0 14px}
 .pshot img,.dshot img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform .5s,filter .3s}
 .pshot:hover img,.dshot:hover img{transform:scale(1.04);filter:saturate(1) contrast(1.05)}
-.pshot span,.dshot span{position:absolute;right:8%;bottom:12%;padding:2px 14px 5px;font:14px "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:#0c0e0f;text-shadow:none;background:var(--hl) center/100% 100% no-repeat}
+.pshot span,.dshot span{position:absolute;right:8%;bottom:12%;padding:2px 16px 5px;font:14px "IM Fell English SC",Georgia,serif;letter-spacing:.1em;color:#0c0e0f;text-shadow:none;background:var(--hl) center/100% 100% no-repeat}
 .dtop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 28px;align-items:center}
 .dtop.noimg{grid-template-columns:minmax(0,1fr)}
 .dshot{aspect-ratio:16/9}
@@ -274,12 +269,12 @@ button.game:hover .gopen i{transform:translateX(4px)}
 .gnav{position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;display:grid;place-items:center;border:0;cursor:pointer;background:var(--ring) center/100% 100% no-repeat;color:var(--ink);font:32px/1 Georgia,serif;padding:0 0 4px}
 .gnav.prev{left:22px}.gnav.next{right:22px}
 .gnav:hover{color:var(--gold)}
-.gcount{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font:16px "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--dim)}
+.gcount{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font:18px "IM Fell English SC",Georgia,serif;letter-spacing:.12em;color:var(--dim)}
 .gnav:focus,.pshot:focus,.dshot:focus{outline:none}
 .gnav:focus-visible,.pshot:focus-visible,.dshot:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 @media(max-width:1100px){.dtop{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.gwin img{max-width:100vw}.gnav{top:auto;bottom:10px;transform:none}}
-@media(min-width:901px) and (max-height:840px){.pshot{aspect-ratio:3.2/1;max-height:18vh;margin-bottom:8px}.facts{margin:8px 0 10px;padding:8px 0}.pnav{margin-top:10px}.phook{margin-top:5px}.gbtns{gap:2px 12px}.gbtn{min-height:40px;font-size:17px;padding:0 18px 4px 16px}.pin .pts{margin-bottom:6px}.pin .pts li{margin-bottom:4px}.glab{margin:10px 0 4px}.parr{width:36px;height:36px;font-size:20px}.pin .nameplate span{font-size:15px}}
+@media(min-width:901px) and (max-height:840px){.pshot{aspect-ratio:3.2/1;max-height:18vh;margin-bottom:8px}.facts{margin:8px 0 10px;padding:8px 0}.pnav{margin-top:10px}.phook{margin-top:5px}.pshot{max-height:15vh}.pin{padding-top:22px;padding-bottom:20px}.pshort{margin-top:0}.gbtns{gap:2px 12px}.gbtn{min-height:40px;font-size:18px;padding:0 18px 4px 16px}.pin .pts{margin-bottom:6px}.pin .pts li{margin-bottom:4px}.glab{margin:10px 0 4px}.parr{width:36px;height:36px;font-size:20px}.pin .nameplate span{font-size:17px}}
 /* legibility: tight dark halo on all UI text */
 .app{text-shadow:0 1px 1px #000,0 0 6px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.5)}
 .tab.on,.tab.on *{text-shadow:none}
@@ -302,6 +297,43 @@ html{height:auto}
 .hints{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#motes{display:none}}
+.it .m,.it .key,.pcount,.gcount,.tabs>.key{font-family:"Crimson Pro",Georgia,serif;font-variant-numeric:lining-nums}
+.it .m{font-size:19px}.it .key{font-size:17px}.pshot span,.dshot span{font-size:17px}
+.it.sub{width:calc(100% - 34px);margin-left:34px}.it.sub .in{padding-top:8px;padding-bottom:10px}.it.sub .t{font-size:clamp(18px,1.35vw,21px)}.it.sub .key{width:30px;height:30px;font-size:15px}
+.it.sub::before{content:"";position:absolute;left:-20px;top:-6px;bottom:50%;width:14px;border-left:1px solid rgba(212,176,106,.45);border-bottom:1px solid rgba(212,176,106,.45)}
+.it.sub .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media(min-width:901px) and (max-height:840px){.it.sub .t{font-size:16px}.it.sub .in{padding:4px 28px 6px 18px}.it.sub .key{width:26px;height:26px;font-size:14px}.it .in{padding-top:6px;padding-bottom:8px}.list .ttl{margin-bottom:4px;padding-top:8px;padding-bottom:10px}.sec{margin:6px 0 0 6px}}
+.it .key.nk{visibility:hidden}
+.strip{display:flex;align-items:center;gap:10px;margin:16px 0 0}
+.srow{flex:1;min-width:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.srow::-webkit-scrollbar{display:none}
+.sth{flex:none;height:clamp(110px,19vh,190px);aspect-ratio:16/9;padding:0;border:0;background:none;cursor:zoom-in;scroll-snap-align:start;overflow:hidden;-webkit-mask:var(--slab) center/100% 100% no-repeat;mask:var(--slab) center/100% 100% no-repeat}
+.sth img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform .5s,filter .3s}
+.sth:hover img{transform:scale(1.05);filter:saturate(1) contrast(1.05)}
+.sth:focus{outline:none}.sth:focus-visible{outline:1px solid var(--gold);outline-offset:-3px}
+.strip+.lead,.pshot.one+.lead{margin-top:24px}.pshot.one{margin:18px 0 0;max-height:none;aspect-ratio:2.4/1}.strip .parr{flex:none;position:relative;z-index:2}.srow{clip-path:inset(0);position:relative;z-index:1}
+@media(min-width:901px){.screen{grid-template-rows:minmax(0,1fr)}}
+.pin .dsec{margin-top:30px}.pin .dsec h4{margin-top:0}.pin .dcols .dsec{margin-top:30px}.pin .pacts{margin:30px 0 24px}
+@media(min-width:901px) and (max-height:840px){.pin .dsec,.pin .dcols .dsec,.pin .pacts{margin-top:22px}}
+@media(min-width:901px) and (max-height:840px){.sth{height:15vh}.strip{margin-top:10px}}
+.pscr{position:absolute;left:50%;z-index:3;width:42px;height:42px;display:grid;place-items:center;padding:0 0 4px;border:0;cursor:pointer;background:var(--ring) center/100% 100% no-repeat,radial-gradient(circle,#0c0a09 55%,transparent 72%);color:var(--ink);font:26px/1 "IM Fell English",Georgia,serif;opacity:0;pointer-events:none;transition:opacity .25s,color .2s}
+.pscr.up{top:10px;transform:translateX(-50%) rotate(90deg)}.pscr.dn{bottom:10px;transform:translateX(-50%) rotate(-90deg)}
+.pscr.on{opacity:1;pointer-events:auto}.pscr:hover{color:var(--gold)}.pscr:focus{outline:none}
+@media(max-width:900px){.pscr{display:none}}
+/* larger reading text in the slab; it scrolls, so the layout holds */
+.pin{font-size:clamp(21px,1.5vw,24px)}
+.pin h2{font-size:clamp(32px,3.2vw,46px)}
+.quote{font-size:clamp(24px,2.2vw,30px)}
+.facts span,.dsec h4,.glab{font-size:clamp(17px,1.15vw,19px)}
+.facts b{font-size:clamp(21px,1.45vw,23px)}
+.chips span{font-size:clamp(20px,1.4vw,22px)}
+.pin .btn{font-size:clamp(21px,1.45vw,23px)}
+@media(min-width:901px) and (min-height:1000px){.it .t{font-size:clamp(23px,2vw,29px)}.it.sub .t{font-size:clamp(19px,1.45vw,23px)}.it .m{font-size:20px}}
+/* liquid ink: on a tab change the stroke's edges are driven by springs in JS (see flowHl) */
+.hl.set{animation:none;-webkit-mask:none;mask:none}
+.hl.set::before{content:"";position:absolute;inset:16% -4%;background:var(--hl) center/100% 100% no-repeat;opacity:var(--g,0);transform:translateX(var(--gx,0px)) scaleY(.55);pointer-events:none}
+.hl.set::after{transform:translateX(var(--ux,0px)) scaleX(var(--us,1))}
+.screen{position:relative;z-index:2}
 </style>
 </head>
 <body class="boot">
@@ -322,7 +354,6 @@ html{height:auto}
 
 <canvas id="motes"></canvas>
 <div class="toast" id="toast">Copied</div>
-<div class="dossier" id="dossier" hidden></div>
 <div class="gallery" id="gallery" hidden></div>
 
 <script>
@@ -471,9 +502,11 @@ const GAMES=[
   {t:'Block Craft: Village Build 3D',tag:'Voxel sandbox',p:`A creative ${K('voxel sandbox')} game where players explore an endless block world, build freely or from ${K('blueprints')}, raise ${K('pets')} and grow their own ${K('villages')}.`,why:`Inspired by ${K('Minecraft')}, but it pushes creative mode further, into something closer to a ${K('management and building sim')}: players don't just build freely, they grow and look after a whole village.`,links:GP('com.block.craft.village.build')},
   {t:'Wall Kick: Soccer Trick Shot',tag:'Physics puzzle',p:`A ${K('physics')} soccer puzzle game where players swipe to kick and bounce the ball off walls and moving obstacles into the goal, across ${K('50 levels')}.`,why:`Designed first and foremost to be a ${K('fun puzzle game')}: every level is a short challenge that rewards working out the right bounce.`,links:GP('com.wall.kick.soccer.trick.shot')},
   {t:'Dragon Adventure: Hatch Island',tag:'Dragon-raising',p:`A ${K('dragon-raising')} game where players hatch, train, evolve and ${K('breed')} dragons, expand their islands and lead their team in ${K('turn-based elemental battles')}.`,why:`Built around the pull of ${K('collecting and nurturing')}: hatching and raising dragons gives players something to care about, breeding lets them chase rarer combinations, and turn-based battles give that growing team a purpose. Expanding the island makes progress visible every session.`,links:GP('com.dragon.adventure.hatch.island')}];
-const studio=()=>`<h2>MGIF Studio</h2><div class="prule"></div><div class="facts"><div><span>Role</span><b>Unity Developer</b></div><div><span>Period</span><b>05/2026 – now</b></div><div><span>Location</span><b>Binh Thanh District, Ho Chi Minh City</b></div></div><p>Building ${K('mobile games')} in ${K('Unity')} as part of the studio team.</p><p class="glab">Duties</p><ul class="pts"><li>Build a wide variety of ${K('gameplay mechanics')} and features in ${K('Unity')} and ${K('Godot')} with ${K('C#')}.</li><li>Research ${K('AI-driven systems')} in Unity and Godot, as well as ${K('reverse engineering')} with the help of AI.</li><li>Help build ${K('multiplayer pipelines')} for ${K('midcore games')}.</li></ul><p class="glab">Projects</p><div class="gbtns">${GAMES.map((g,i)=>`<button type="button" class="gbtn" data-game="${i}" style="--i:${i}">${g.t}<i>›</i></button>`).join('')}</div>`;
-const gamePage=i=>{const g=GAMES[i];return`<button type="button" class="back" data-back><i>‹</i>MGIF Studio</button><h2>${g.t}</h2><div class="prule"></div><p class="lead">${g.p}</p>${g.why?`<p class="glab">Design intent</p><p>${g.why}</p>`:''}${g.links.length?`<div class="acts">${g.links.map(([u,l])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>`:''}`};
-/* personal projects: a preview card per project, a full dossier on demand */
+/* store screenshots, from each game's Google Play page */
+['bomby-party','block-craft','wall-kick','dragon-adventure'].forEach((d,i)=>GAMES[i].shots=[1,2,3,4].map(n=>`img/${d}/${n}.jpg`));
+const studio=()=>`<h2>MGIF Studio</h2><div class="prule"></div><div class="facts"><div><span>Role</span><b>Unity Developer</b></div><div><span>Period</span><b>05/2026 – now</b></div><div><span>Location</span><b>Binh Thanh District, Ho Chi Minh City</b></div></div><p>Building ${K('mobile games')} in ${K('Unity')} as part of the studio team.</p><p class="glab">Duties</p><ul class="pts"><li>Build a wide variety of ${K('gameplay mechanics')} and features in ${K('Unity')} and ${K('Godot')} with ${K('C#')}.</li><li>Research ${K('AI-driven systems')} in Unity and Godot, as well as ${K('reverse engineering')} with the help of AI.</li><li>Help build ${K('multiplayer pipelines')} for ${K('midcore games')}.</li></ul>`;
+const gamePage=i=>{const g=GAMES[i];return`<h2>${g.t}</h2><div class="prule"></div>${strip(g,'g'+i)}<p class="lead">${g.p}</p>${g.why?`<section class="dsec"><h4>Design intent</h4><p>${g.why}</p></section>`:''}${g.links.length?`<div class="pacts">${plinks(g)}</div>`:''}`};
+/* personal projects: each entry opens its full page in the slab */
 const PROJ=[
   {t:'Tactic Strike',year:'2026',period:'12/2026',type:'Browser FPS',platform:'itch.io · Browser',role:'Solo developer',
    short:`A fast-paced, casual ${K('FPS')} with ${K('tactical movement')}, playable in the browser.`,
@@ -503,22 +536,18 @@ const PROJ=[
    why:`An ambitious map creation project that aimed to build a ${K('world with rich lore')} for players to ${K('immerse')} themselves in, where the city, its magical items and its boss all belong to one story.`,
    features:[`Travel through an ${K('ancient city in the desert')}`,`${K('Magical items')}, guns and teamwork against hordes of ${K('zombies')}`,`${K('Puzzles')} along the way and a ${K('boss')} to defeat`],
    tools:['Source Engine','Squirrel','Blender','GIMP','Audacity'],links:[['https://gamebanana.com/mods/417540','View on GameBanana']],shots:[1,2,3,4,5,6,7,8].map(n=>`img/ze_twisted_valley/${n}.jpg`)}];
-const P0=1; /* the projects sit after MGIF Studio in the Experience list */
 const pad2=n=>String(n).padStart(2,'0');
 const facts=p=>`<div class="facts">${[['Period',p.period],['Role',p.role],['Platform',p.platform]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
 const plinks=p=>p.links.map(([u,l])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('');
-const shot=(p,i,cls)=>p.shots.length?`<button type="button" class="${cls}" data-gallery="${i}" aria-label="Open screenshots of ${p.t}"><img src="${p.shots[0]}"${p.pos?` style="object-position:${p.pos}"`:''} alt="${p.t} screenshot" decoding="async" onerror="this.parentNode.remove()"><span>${p.shots.length} screenshot${p.shots.length>1?'s':''}</span></button>`:'';
-const preview=i=>{const p=PROJ[i],n=PROJ.length;return`${shot(p,i,'pshot')}
-  <div class="nameplate"><h2>${p.t}</h2></div><div class="prule"></div>
-  <p class="pshort">${p.short}</p>${p.hook?`<p class="phook"><span>Design intent</span>${p.hook}</p>`:''}${facts(p)}
-  <div class="pacts"><button type="button" class="btn more" data-dossier="${i}">More info</button>${plinks(p)}</div>
-  <div class="pnav"><button type="button" class="parr" data-goto="${P0+i-1}" ${i?'':'disabled'} aria-label="Previous project">‹</button><span class="pcount">${pad2(i+1)} / ${pad2(n)}</span><span class="pdots">${PROJ.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span><button type="button" class="parr" data-goto="${P0+i+1}" ${i<n-1?'':'disabled'} aria-label="Next project">›</button></div>`};
-const dossier=i=>{const p=PROJ[i];return`<article class="dwin" role="dialog" aria-modal="true" aria-label="${p.t} details"><button type="button" class="dclose" data-close aria-label="Close">×</button>
-  <header><span>Experience dossier</span><h2>${p.t}</h2></header><div class="prule"></div><div class="dtop${p.shots.length?'':' noimg'}">${shot(p,i,'dshot')}${facts(p)}</div>
+/* screenshots as a horizontal strip with arrows; each opens the full-size viewer */
+const shotsOf=id=>(id[0]==='g'?GAMES:PROJ)[+id.slice(1)];
+const strip=(p,i)=>p.shots.length===1?`<button type="button" class="pshot one" data-gallery="${i}" data-gi="0" aria-label="Open screenshot of ${p.t}"><img src="${p.shots[0]}"${p.pos?` style="object-position:${p.pos}"`:''} alt="${p.t} screenshot" decoding="async" onerror="this.parentNode.remove()"><span>1 screenshot</span></button>`:p.shots.length?`<div class="strip">${p.shots.length>1?'<button type="button" class="parr" data-sstep="-1" aria-label="Previous screenshots" disabled>‹</button>':''}<div class="srow">${p.shots.map((u,j)=>`<button type="button" class="sth" data-gallery="${i}" data-gi="${j}" aria-label="Open screenshot ${j+1} of ${p.t}"><img src="${u}"${p.pos?` style="object-position:${p.pos}"`:''} alt="${p.t} screenshot ${j+1}" decoding="async" onerror="this.parentNode.remove()"></button>`).join('')}</div>${p.shots.length>1?'<button type="button" class="parr" data-sstep="1" aria-label="More screenshots">›</button>':''}</div>`:'';
+const sUpd=row=>{const st=row.parentNode.querySelectorAll('[data-sstep]');if(st.length<2)return;st[0].disabled=row.scrollLeft<4;st[1].disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4};
+const projPage=i=>{const p=PROJ[i],n=PROJ.length;return`<div class="nameplate"><h2>${p.t}</h2></div><div class="prule"></div>${strip(p,'p'+i)}${facts(p)}
   <section class="dsec"><h4>Overview</h4><p>${p.overview}</p></section>${p.why?`<section class="dsec"><h4>Design intent</h4><p>${p.why}</p></section>`:''}
   <div class="dcols"><section class="dsec"><h4>Feature loadout</h4><ul class="pts">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul></section>
   <section class="dsec"><h4>Tool set</h4><div class="chips">${p.tools.map(t=>`<span>${t}</span>`).join('')}</div></section></div>
-  <footer class="acts">${plinks(p)}</footer></article>`};
+  <div class="pacts">${plinks(p)}</div>`};
 const TABS=[
  {id:'about',t:'About',s:'Who I am',items:[
   {t:'Profile',d:()=>`<h2>Profile</h2><div class="prule"></div><p class="quote">I want to understand ${K('what keeps players playing')}, and I learn whatever it takes to build it.</p><p>I started in 2022 with ${K('ze_Twisted_Valley')}, a CS:GO community map in the Source Engine, scripting it in Squirrel and making my own ${K('3D models')}, ${K('textures')} and ${K('sound')}.</p><p>In 2025 I moved to Unity and released two solo games, ${K('Diving Job')} and ${K('MechaScorpion')}, optimising them through batching, draw call management, object pooling and LOD groups.</p><p>Since 05/2026 I've been a ${K('Unity Developer at MGIF Studio')}, building mobile games in a team, while still making my own projects on the side, most recently ${K('Tactic Strike')}.</p>`},
@@ -531,8 +560,9 @@ const TABS=[
   {t:'Engines',m:'3',d:()=>`<h2>Engines</h2><div class="prule"></div>${tiles(['Unity','Godot','Source Engine'])}`},
   {t:'Tools',m:'6',d:()=>`<h2>Tools</h2><div class="prule"></div>${tiles(['GitHub','Docker','Postman','Blender','GIMP','Audacity'])}`}]},
  {id:'experience',t:'Experience',s:'Work and projects',items:[
-  {sec:'Work Experience',t:'MGIF Studio',m:'2026–now',d:()=>studio()},
-  ...PROJ.map((p,i)=>({...(i?{}:{sec:'Personal Projects'}),t:p.t,m:p.year,d:()=>preview(i)}))]},
+  {sec:'Work Experience',nokey:1,t:'MGIF Studio',m:'2026–now',d:()=>studio()},
+  ...GAMES.map((g,i)=>({t:g.t,sub:1,d:()=>gamePage(i)})),
+  ...PROJ.map((p,i)=>({...(i?{}:{sec:'Personal Projects'}),t:p.t,m:p.year,d:()=>projPage(i)}))]},
  {id:'contact',t:'Contact',s:'Send word',items:[],page:()=>`<h2>Get in touch</h2><div class="prule"></div><div class="clist">${
   crow(0,'Email','dev.nakhoa241003@gmail.com','dev.nakhoa241003@gmail.com','mailto:dev.nakhoa241003@gmail.com')+
   crow(2,'GitHub','github.com/HaiMengg','','https://github.com/HaiMengg')+
@@ -545,22 +575,50 @@ const tabsEl=document.getElementById('tabs'),screen=document.getElementById('scr
 let tab=0,sel=0,busy=false,ready=false;const memo={};
 tabsEl.innerHTML=`<i class="key" data-step="-1">Q</i>`+TABS.map((t,i)=>`<button class="tab" data-t="${i}">${t.t}</button>`).join('')+`<i class="key" data-step="1">E</i><span class="hl" id="hl"></span>`;
 const hl=document.getElementById('hl');
-let hlT;const placeLine=wipe=>{const b=tabsEl.querySelector('.tab.on');if(!b)return;const put=()=>{hl.style.left=(b.offsetLeft-8)+'px';hl.style.width=(b.offsetWidth+16)+'px';hl.classList.remove('off');replay(hl,'hl')};
-  clearTimeout(hlT);if(wipe===true&&!still&&hl.style.width){hl.classList.add('off');hlT=setTimeout(put,200)}else put()};
+let hlT;const placeLine=wipe=>{const b=tabsEl.querySelector('.tab.on');if(!b)return;const L=(b.offsetLeft-8)+'px',Wd=(b.offsetWidth+16)+'px';
+  clearTimeout(hlT);hl.classList.remove('off');
+  if(!hl.style.width){hl.style.left=L;hl.style.width=Wd;replay(hl,'hl');setTimeout(()=>hl.classList.add('set'),still?0:520);return}
+  if(hl.style.left===L&&hl.style.width===Wd)return;
+  if(wipe===true&&!still&&hl.classList.contains('set')){flowHl(parseFloat(L),parseFloat(L)+parseFloat(Wd));return}
+  cancelAnimationFrame(hlRaf);hlRaf=0;hl.style.left=L;hl.style.width=Wd};
+/* the stroke moves like a poured liquid: the leading edge surges on a stiff spring, the trailing edge follows on a
+   softer one, the body thins as it stretches (keeping its volume), and heavy damping lets it glide to rest without bouncing */
+let hlRaf=0;const HS={l:0,r:0,vl:0,vr:0};
+const flowHl=(L,R)=>{
+  if(!hlRaf){HS.l=parseFloat(hl.style.left);HS.r=HS.l+parseFloat(hl.style.width);HS.vl=HS.vr=0}
+  const d=L>HS.l?1:-1,base=R-L,kL=d>0?25:140,kR=d>0?140:25,cf=k=>2*Math.sqrt(k);let t=null;cancelAnimationFrame(hlRaf);
+  const step=now=>{const dt=t===null?1/60:Math.max(0,Math.min(.05,(now-t)/1000));t=now;
+    for(let n=0;n<4;n++){const h=dt/4;HS.vl+=(kL*(L-HS.l)-cf(kL)*HS.vl)*h;HS.l+=HS.vl*h;HS.vr+=(kR*(R-HS.r)-cf(kR)*HS.vr)*h;HS.r+=HS.vr*h}
+    if(!isFinite(HS.l+HS.r+HS.vl+HS.vr)){HS.l=L;HS.r=R;HS.vl=HS.vr=0}if(HS.r-HS.l<20)HS.r=HS.l+20;
+    const w=HS.r-HS.l,v=(HS.vl+HS.vr)/2,sp=Math.abs(v),sy=Math.max(.4,Math.min(1.2,Math.pow(base/w,.8))),sk=Math.max(-9,Math.min(9,-v*.007));
+    hl.style.left=HS.l+'px';hl.style.width=w+'px';hl.style.transform=`rotate(-1.4deg) skewX(${sk}deg) scaleY(${sy})`;
+    hl.style.setProperty('--g',Math.min(.32,sp/2600));hl.style.setProperty('--gx',(-Math.sign(v)*Math.min(40,sp*.02))+'px');
+    hl.style.setProperty('--ux',(-Math.max(-14,Math.min(14,(HS.vr-HS.vl)*.012+v*.01)))+'px');hl.style.setProperty('--us',1+Math.min(.3,sp/3500));
+    if(Math.abs(HS.vl)+Math.abs(HS.vr)<6&&Math.abs(L-HS.l)+Math.abs(R-HS.r)<.6){hlRaf=0;hl.style.left=L+'px';hl.style.width=base+'px';hl.style.transform='';['--g','--gx','--ux','--us'].forEach(p=>hl.style.removeProperty(p));return}
+    hlRaf=requestAnimationFrame(step)};
+  hlRaf=requestAnimationFrame(step)};
+/* list numbers restart in each section; an entry marked nokey gets none */
+const labels=T=>{let c=0,g=0;const lab=[],grp=[];T.items.forEach((it,i)=>{if(it.sec&&i){g++;c=0}lab.push(it.nokey?0:++c);grp.push(g)});return{lab,grp}};
+/* up/down buttons on the slab, shown only while there is more to scroll that way */
+const pUpd=()=>{const pin=document.getElementById('pin');if(!pin)return;const sl=pin.parentNode;sl.querySelector('[data-pscroll="-1"]')?.classList.toggle('on',pin.scrollTop>4);sl.querySelector('[data-pscroll="1"]')?.classList.toggle('on',pin.scrollTop+pin.clientHeight<pin.scrollHeight-4)};
+screen.addEventListener('scroll',e=>{if(e.target.classList?.contains('srow'))sUpd(e.target);else if(e.target.id==='pin')pUpd()},true);
+screen.addEventListener('load',e=>{const r=e.target.closest?.('.srow');if(r)sUpd(r);pUpd()},true);
+addEventListener('resize',pUpd);
 const render=()=>{
   const T=TABS[tab];
   tabsEl.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',i===tab));placeLine(true);
   screen.classList.remove('out');
+  const {lab}=labels(T);
   screen.innerHTML=`<section class="list"><div class="ttl"><h1>${T.t}</h1></div><div role="listbox" aria-label="${T.t}">${T.items.map((it,i)=>{const hd=it.sec?`<div class="sec">${it.sec}</div>`:'',tag=it.act?.href?'a':'button',attr=it.act?.href?`href="${it.act.href}" target="_blank" rel="noopener"`:'type="button"';
-    return `${hd}<${tag} class="it" role="option" data-i="${i}" ${attr} style="--i:${i};--a:${(i%2?.7:-.7)}deg;--st:var(--st${(i+tab)%6});--rd:var(--rd${i%2})"><span class="in"><i class="key">${i+1}</i><span class="t">${it.t}</span>${it.m?`<span class="m">${it.m}</span>`:''}</span></${tag}>`}).join('')}</div></section><section class="slab" aria-live="polite"><div class="pin" id="pin"></div></section>`;
+    return `${hd}<${tag} class="it${it.sub?' sub':''}" role="option" data-i="${i}" ${attr} style="--i:${i};--a:${(i%2?.7:-.7)}deg;--st:var(--st${(i+tab)%6});--rd:var(--rd${i%2})"><span class="in"><i class="key${lab[i]?'':' nk'}">${lab[i]||''}</i><span class="t">${it.t}</span>${it.m?`<span class="m">${it.m}</span>`:''}</span></${tag}>`}).join('')}</div></section><section class="slab" aria-live="polite"><button type="button" class="pscr up" data-pscroll="-1" aria-label="Scroll up" tabindex="-1">‹</button><div class="pin" id="pin"></div><button type="button" class="pscr dn" data-pscroll="1" aria-label="Scroll down" tabindex="-1">‹</button></section>`;
   body.classList.toggle('pg',!!T.page);
-  if(T.page){screen.querySelector('[role=listbox]').remove();document.getElementById('pin').innerHTML=T.page();return}
+  if(T.page){screen.querySelector('[role=listbox]').remove();document.getElementById('pin').innerHTML=T.page();pUpd();return}
   focus(sel,true);
 };
 const focus=(i,force)=>{
   const its=TABS[tab].items;if(!its.length)return;i=(i+its.length)%its.length;if(i===sel&&!force)return;sel=i;memo[tab]=i;
   screen.querySelectorAll('.it').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
-  const pin=document.getElementById('pin');pin.innerHTML=its[i].d();replay(pin,'pin');
+  const pin=document.getElementById('pin');pin.innerHTML=its[i].d();pin.scrollTop=0;replay(pin,'pin');pUpd();
 };
 const goTab=(n,instant)=>{
   n=(n+TABS.length)%TABS.length;if(n===tab&&!instant)return;
@@ -573,22 +631,17 @@ const use=i=>{const it=TABS[tab].items[i];if(!it)return;focus(i);burstAt(i);if(i
 
 tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)goTab(+b.dataset.t);const k=e.target.closest('[data-step]');if(k)goTab(tab+ +k.dataset.step)});
 screen.addEventListener('mouseover',e=>{const b=e.target.closest('.it');if(b&&!busy&&matchMedia('(hover:hover)').matches)focus(+b.dataset.i)});
-screen.addEventListener('click',e=>{const b=e.target.closest('.it');if(b){if(!b.href)e.preventDefault();use(+b.dataset.i)}const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);const gt=e.target.closest('[data-goto]');if(gt&&!gt.disabled)focus(+gt.dataset.goto);const ds=e.target.closest('[data-dossier]');if(ds)openDossier(+ds.dataset.dossier);const g=e.target.closest('[data-game]');if(g)openPin(gamePage(+g.dataset.game),'[data-back]');if(e.target.closest('[data-back]'))openPin(studio(),`[data-game]`)});
-const dz=document.getElementById('dossier');let dzLast=null;
-const openDossier=i=>{dzLast=document.activeElement;dz.innerHTML=dossier(i);dz.hidden=false;dz.classList.remove('out');void dz.offsetWidth;dz.classList.add('show');dz.querySelector('[data-close]').focus({preventScroll:true})};
-const closeDossier=()=>{if(dz.hidden)return;dz.classList.remove('show');dz.classList.add('out');setTimeout(()=>{dz.hidden=true;dz.classList.remove('out');dzLast?.focus?.({preventScroll:true})},still?0:260)};
-dz.addEventListener('click',e=>{if(e.target===dz||e.target.closest('[data-close]'))closeDossier()});
+screen.addEventListener('click',e=>{const ps=e.target.closest('[data-pscroll]');if(ps){const pin=document.getElementById('pin');pin.scrollBy({top:+ps.dataset.pscroll*pin.clientHeight*.7,behavior:still?'auto':'smooth'});return}const ss=e.target.closest('[data-sstep]');if(ss){const row=ss.parentNode.querySelector('.srow');row.scrollBy({left:+ss.dataset.sstep*row.clientWidth*.8,behavior:still?'auto':'smooth'});return}const b=e.target.closest('.it');if(b){if(!b.href)e.preventDefault();use(+b.dataset.i)}const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);const gt=e.target.closest('[data-goto]');if(gt&&!gt.disabled)focus(+gt.dataset.goto);const g=e.target.closest('[data-game]');if(g)openPin(gamePage(+g.dataset.game),'[data-back]');if(e.target.closest('[data-back]'))openPin(studio(),`[data-game]`)});
 const gz=document.getElementById('gallery');let gp=0,gi=0,gzLast=null;
-const gShow=()=>{const L=PROJ[gp].shots;gz.querySelector('img').src=L[gi];gz.querySelector('.gcount').textContent=`${pad2(gi+1)} / ${pad2(L.length)}`};
-const openGallery=i=>{gzLast=document.activeElement;gp=i;gi=0;const L=PROJ[i].shots;gz.innerHTML=`<div class="gwin" role="dialog" aria-modal="true" aria-label="${PROJ[i].t} screenshots"><button type="button" class="dclose" data-gclose aria-label="Close">×</button>${L.length>1?'<button type="button" class="gnav prev" data-gstep="-1" aria-label="Previous screenshot">‹</button>':''}<img alt="${PROJ[i].t} screenshot"><span class="gcount"></span>${L.length>1?'<button type="button" class="gnav next" data-gstep="1" aria-label="Next screenshot">›</button>':''}</div>`;gShow();gz.hidden=false;void gz.offsetWidth;gz.classList.add('show');gz.querySelector('[data-gclose]').focus({preventScroll:true})};
+const gShow=()=>{const L=shotsOf(gp).shots;gz.querySelector('img').src=L[gi];gz.querySelector('.gcount').textContent=`${pad2(gi+1)} / ${pad2(L.length)}`};
+const openGallery=(i,j)=>{gzLast=document.activeElement;gp=i;gi=j||0;const P=shotsOf(i),L=P.shots;gz.innerHTML=`<div class="gwin" role="dialog" aria-modal="true" aria-label="${P.t} screenshots"><button type="button" class="dclose" data-gclose aria-label="Close">×</button>${L.length>1?'<button type="button" class="gnav prev" data-gstep="-1" aria-label="Previous screenshot">‹</button>':''}<img alt="${P.t} screenshot"><span class="gcount"></span>${L.length>1?'<button type="button" class="gnav next" data-gstep="1" aria-label="Next screenshot">›</button>':''}</div>`;gShow();gz.hidden=false;void gz.offsetWidth;gz.classList.add('show');gz.querySelector('[data-gclose]').focus({preventScroll:true})};
 const closeGallery=()=>{gz.classList.remove('show');gz.hidden=true;gzLast?.focus?.({preventScroll:true})};
-const gStep=d=>{const L=PROJ[gp].shots;gi=(gi+d+L.length)%L.length;gShow()};
+const gStep=d=>{const L=shotsOf(gp).shots;gi=(gi+d+L.length)%L.length;gShow()};
 gz.addEventListener('click',e=>{const st=e.target.closest('[data-gstep]');if(st){gStep(+st.dataset.gstep);return}if(e.target===gz||e.target.closest('[data-gclose]'))closeGallery()});
-document.addEventListener('click',e=>{const g=e.target.closest('[data-gallery]');if(g)openGallery(+g.dataset.gallery)});
-const openPin=(html,focusSel)=>{const pin=document.getElementById('pin');pin.innerHTML=html;replay(pin,'pin');pin.scrollTop=0;pin.querySelector(focusSel)?.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gallery]');if(g)openGallery(g.dataset.gallery,+(g.dataset.gi||0))});
+const openPin=(html,focusSel)=>{const pin=document.getElementById('pin');pin.innerHTML=html;replay(pin,'pin');pin.scrollTop=0;pUpd();pin.querySelector(focusSel)?.focus({preventScroll:true})};
 addEventListener('keydown',e=>{
   if(!gz.hidden){if(e.key==='Escape')closeGallery();else if(e.key==='ArrowLeft')gStep(-1);else if(e.key==='ArrowRight')gStep(1);e.preventDefault();return}
-  if(!dz.hidden){if(e.key==='Escape'){closeDossier();e.preventDefault()}return}
   if(inTitle){if(!e.ctrlKey&&!e.metaKey&&!e.altKey)titleKey(e);return}
   if(!ready||e.ctrlKey||e.metaKey||e.altKey||busy)return;const k=e.key,K=k.toUpperCase();
   if(K==='Q'||k==='PageUp'){goTab(tab-1);return}
@@ -599,7 +652,7 @@ addEventListener('keydown',e=>{
   if(k==='ArrowDown'){focus(sel+1);e.preventDefault()}
   else if(k==='ArrowUp'){focus(sel-1);e.preventDefault()}
   else if(k==='Enter'&&!e.target.closest('.btn,.tab,.it,.gbtn,.back')){const it=TABS[tab].items[sel];if(!it)return;if(it.act?.href)screen.querySelectorAll('.it')[sel].click();else use(sel);e.preventDefault()}
-  else if(/^[1-9]$/.test(k)&&+k<=TABS[tab].items.length)focus(+k-1);
+  else if(/^[1-9]$/.test(k)){const {lab,grp}=labels(TABS[tab]);let j=lab.findIndex((l,x)=>l===+k&&grp[x]===grp[sel]);if(j<0)j=lab.indexOf(+k);if(j>=0)focus(j)}
 });
 const tabOf=h=>TABS.findIndex(t=>'#'+t.id===(h==='#character'||h==='#journal'?'#about':h==='#work'||h==='#projects'||h==='#expeditions'?'#experience':h));
 addEventListener('hashchange',()=>{const n=tabOf(location.hash);if(n<0)return;if(inTitle)enterTab(n);else goTab(n)});
@@ -626,7 +679,7 @@ const paint=()=>{if(still){paintBg(false);start();return}
   paintBg(true,()=>setTimeout(start,250));const skip=()=>{if(painting)painting.finish()};addEventListener('pointerdown',skip,{once:true});addEventListener('keydown',skip,{once:true})};
 if(fresh){inTitle=true;body.classList.add('home');title.hidden=false;tFocus(0);tmenu.querySelector('.tb').focus({preventScroll:true})}
 else{tab=startTab;paint()}
-document.fonts?.ready.then(placeLine);
+document.fonts?.ready.then(()=>{placeLine();pUpd()});
 
 /* a few drifting petals; the loop sleeps when the tab is hidden */
 const cv=document.getElementById('motes'),cx=cv.getContext('2d');
