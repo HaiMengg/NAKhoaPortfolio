@@ -338,6 +338,9 @@ html{height:auto}
 .vi{position:relative;display:inline-block}
 .vi i{position:absolute;left:-.2em;right:-.2em;top:-.5em;font-size:.8em;font-style:normal;line-height:1;text-align:center}
 .tname .vi i{top:-.74em;color:#f1e6cb}
+/* hovering only hints at an entry; its page opens when it is selected (click, Enter, arrows or number keys) */
+.it{cursor:pointer}
+@media(hover:hover){.it:not(.on):hover{opacity:1;transform:rotate(var(--a)) translateX(5px)}.it:not(.on):hover .t{color:#fff}}
 </style>
 </head>
 <body class="boot">
@@ -627,14 +630,13 @@ const focus=(i,force)=>{
 const goTab=(n,instant)=>{
   n=(n+TABS.length)%TABS.length;if(n===tab&&!instant)return;
   history.replaceState(null,'','#'+TABS[n].id);
-  if(instant||still){tab=n;sel=memo[tab]??0;render();return}
+  if(instant||still){tab=n;sel=0;render();return}
   busy=true;screen.classList.add('out');
-  setTimeout(()=>{tab=n;sel=memo[tab]??0;render();busy=false},240);
+  setTimeout(()=>{tab=n;sel=0;render();busy=false},240);
 };
 const use=i=>{const it=TABS[tab].items[i];if(!it)return;focus(i);burstAt(i);if(it.act?.copy)copy(it.act.copy);else if(innerWidth<=900)document.querySelector('.slab').scrollIntoView({behavior:'smooth',block:'start'})};
 
 tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)goTab(+b.dataset.t);const k=e.target.closest('[data-step]');if(k)goTab(tab+ +k.dataset.step)});
-screen.addEventListener('mouseover',e=>{const b=e.target.closest('.it');if(b&&!busy&&matchMedia('(hover:hover)').matches)focus(+b.dataset.i)});
 screen.addEventListener('click',e=>{const ps=e.target.closest('[data-pscroll]');if(ps){const pin=document.getElementById('pin');pin.scrollBy({top:+ps.dataset.pscroll*pin.clientHeight*.7,behavior:still?'auto':'smooth'});return}const ss=e.target.closest('[data-sstep]');if(ss){const row=ss.parentNode.querySelector('.srow');row.scrollBy({left:+ss.dataset.sstep*row.clientWidth*.8,behavior:still?'auto':'smooth'});return}const b=e.target.closest('.it');if(b){if(!b.href)e.preventDefault();use(+b.dataset.i)}const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);const gt=e.target.closest('[data-goto]');if(gt&&!gt.disabled)focus(+gt.dataset.goto);const g=e.target.closest('[data-game]');if(g)openPin(gamePage(+g.dataset.game),'[data-back]');if(e.target.closest('[data-back]'))openPin(studio(),`[data-game]`)});
 const gz=document.getElementById('gallery');let gp=0,gi=0,gzLast=null;
 const gShow=()=>{const L=shotsOf(gp).shots;gz.querySelector('img').src=L[gi];gz.querySelector('.gcount').textContent=`${pad2(gi+1)} / ${pad2(L.length)}`};
@@ -672,7 +674,7 @@ const title=document.getElementById('title'),tmenu=document.getElementById('tmen
 tmenu.innerHTML=TABS.map((t,i)=>`<button type="button" class="tb" data-t="${i}" style="--i:${i}">${t.t}</button>`).join('');
 const tFocus=i=>{tsel=(i+TABS.length)%TABS.length;tmenu.querySelectorAll('.tb').forEach((b,j)=>b.classList.toggle('on',j===tsel))};
 const enterTab=n=>{if(!inTitle)return;inTitle=false;title.classList.add('out');
-  tab=n;sel=memo[tab]??0;try{history.replaceState(null,'','#'+TABS[n].id)}catch(_){}
+  tab=n;sel=0;try{history.replaceState(null,'','#'+TABS[n].id)}catch(_){}
   setTimeout(()=>{title.hidden=true;body.classList.remove('home');paint()},still?0:450)};
 tmenu.addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)enterTab(+b.dataset.t)});
 tmenu.addEventListener('mouseover',e=>{const b=e.target.closest('.tb');if(b)tFocus(+b.dataset.t)});
