@@ -580,7 +580,7 @@ const TABS=[
 const replay=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)};
 const tabsEl=document.getElementById('tabs'),screen=document.getElementById('screen');
 let tab=0,sel=0,busy=false,ready=false;const memo={};
-tabsEl.innerHTML=`<i class="key" data-step="-1">Q</i>`+TABS.map((t,i)=>`<button class="tab" data-t="${i}">${t.t}</button>`).join('')+`<i class="key" data-step="1">E</i><span class="hl" id="hl"></span>`;
+tabsEl.innerHTML=TABS.map((t,i)=>`<button class="tab" data-t="${i}">${t.t}</button>`).join('')+`<span class="hl" id="hl"></span>`;
 const hl=document.getElementById('hl');
 let hlT;const placeLine=wipe=>{const b=tabsEl.querySelector('.tab.on');if(!b)return;const L=(b.offsetLeft-8)+'px',Wd=(b.offsetWidth+16)+'px';
   clearTimeout(hlT);hl.classList.remove('off');
@@ -636,7 +636,7 @@ const goTab=(n,instant)=>{
 };
 const use=i=>{const it=TABS[tab].items[i];if(!it)return;focus(i);burstAt(i);if(it.act?.copy)copy(it.act.copy);else if(innerWidth<=900)document.querySelector('.slab').scrollIntoView({behavior:'smooth',block:'start'})};
 
-tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)goTab(+b.dataset.t);const k=e.target.closest('[data-step]');if(k)goTab(tab+ +k.dataset.step)});
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)goTab(+b.dataset.t);});
 screen.addEventListener('click',e=>{const ps=e.target.closest('[data-pscroll]');if(ps){const pin=document.getElementById('pin');pin.scrollBy({top:+ps.dataset.pscroll*pin.clientHeight*.7,behavior:still?'auto':'smooth'});return}const ss=e.target.closest('[data-sstep]');if(ss){const row=ss.parentNode.querySelector('.srow');row.scrollBy({left:+ss.dataset.sstep*row.clientWidth*.8,behavior:still?'auto':'smooth'});return}const b=e.target.closest('.it');if(b){if(!b.href)e.preventDefault();use(+b.dataset.i)}const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);const gt=e.target.closest('[data-goto]');if(gt&&!gt.disabled)focus(+gt.dataset.goto);const g=e.target.closest('[data-game]');if(g)openPin(gamePage(+g.dataset.game),'[data-back]');if(e.target.closest('[data-back]'))openPin(studio(),`[data-game]`)});
 const gz=document.getElementById('gallery');let gp=0,gi=0,gzLast=null;
 const gShow=()=>{const L=shotsOf(gp).shots;gz.querySelector('img').src=L[gi];gz.querySelector('.gcount').textContent=`${pad2(gi+1)} / ${pad2(L.length)}`};
@@ -650,8 +650,8 @@ addEventListener('keydown',e=>{
   if(!gz.hidden){if(e.key==='Escape')closeGallery();else if(e.key==='ArrowLeft')gStep(-1);else if(e.key==='ArrowRight')gStep(1);e.preventDefault();return}
   if(inTitle){if(!e.ctrlKey&&!e.metaKey&&!e.altKey)titleKey(e);return}
   if(!ready||e.ctrlKey||e.metaKey||e.altKey||busy)return;const k=e.key,K=k.toUpperCase();
-  if(K==='Q'||k==='PageUp'){goTab(tab-1);return}
-  if(K==='E'||k==='PageDown'){goTab(tab+1);return}
+  if(k==='PageUp'){goTab(tab-1);return}
+  if(k==='PageDown'){goTab(tab+1);return}
   if(k==='ArrowRight'&&!e.target.closest('.tab')){goTab(tab+1);return}
   if(k==='ArrowLeft'&&!e.target.closest('.tab')){goTab(tab-1);return}
   if(k==='Escape'||k==='Backspace'){const b=screen.querySelector('[data-back]');if(b){b.click();e.preventDefault();return}}
